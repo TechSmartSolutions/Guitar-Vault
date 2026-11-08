@@ -1,0 +1,8 @@
+services:
+  guitar-rating:
+    build: .
+    container_name: guitar-rating
+    ports:
+      - "8470:3000"          # host 8470 -> container 3000 (host 3000 is used by another container)
+    env_file: .env           # NOTION_TOKEN, NOTION_DATA_SOURCE_ID (kept out of the image)
+    restart: unless-stopped

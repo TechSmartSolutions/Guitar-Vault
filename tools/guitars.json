@@ -1,0 +1,14 @@
+[
+  { "slug": "dk3",       "pageId": "3ea1449b-56c5-81c7-9746-f8dd3a026a30", "src": "group1.jpg", "box": [150, 0, 870, 1900] },
+  { "slug": "c6-pro",    "pageId": "3ea1449b-56c5-814f-a960-eb565611ce7b", "src": "group1.jpg", "box": [1040, 0, 1700, 1880] },
+  { "slug": "gsa60",     "pageId": "3ea1449b-56c5-81bb-b64e-c0e69c07b949", "src": "group1.jpg", "box": [1740, 0, 2400, 1830] },
+  { "slug": "s521",      "pageId": "3ea1449b-56c5-8125-911a-f6481b4f8410", "src": "group2.jpg", "box": [150, 20, 760, 1850] },
+  { "slug": "rga-t62",   "pageId": "3ea1449b-56c5-81ae-b11e-f992f69cf7e5", "src": "group2.jpg", "box": [895, 10, 1500, 1850] },
+  { "slug": "blackjack", "pageId": "3ea1449b-56c5-815c-b2ab-c895bbf5f1da", "src": "group2.jpg", "box": [1650, 0, 2340, 1920] },
+  { "slug": "epiphone",  "pageId": "3ea1449b-56c5-818c-a492-f2c9d85625af", "src": "group3.jpg", "box": [140, 200, 900, 2310] },
+  { "slug": "rg550",     "pageId": "3ea1449b-56c5-81e4-971b-fd8fdce5f0f0", "src": "group3.jpg", "box": [1020, 200, 1740, 2300] },
+  { "slug": "grg",       "pageId": "3ea1449b-56c5-8159-8f66-c968d8f83e41", "src": "grg.jpg",    "box": [620, 70, 1390, 2576] },
+  { "slug": "js22",      "pageId": "3ea1449b-56c5-8197-bb1f-cbb8632bdda0", "src": "js22.jpg",   "box": [595, 95, 1400, 2576] },
+  { "slug": "squier",    "pageId": "3ea1449b-56c5-8110-9211-c8124eb15bb7", "src": "squier.jpg", "box": [610, 70, 1285, 2576] },
+  { "slug": "ltd",       "pageId": "3ea1449b-56c5-81dd-85b3-caba74ce0888", "src": "ltd.jpg",    "box": [560, 5, 1445, 2576] }
+]

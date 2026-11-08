@@ -1,0 +1,12 @@
+{
+  "name": "guitar-photo-tools",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@imgly/background-removal-node": "^1.4.5",
+    "sharp": "^0.34.0"
+  },
+  "overrides": {
+    "sharp": "$sharp"
+  }
+}
