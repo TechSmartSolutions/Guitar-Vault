@@ -9,3 +9,4 @@ photos/out/_*.jpg
 .claude/settings.local.json
 *.log
 .DS_Store
+/Work Files/
