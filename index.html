@@ -57,6 +57,20 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
   .stage,.arrow,.specs,.specs-transition .stage .photo.stock{transition:none}
   .specs-open .stage .photo.stock{transform:translate(0%,-50%) rotate(0deg)}
 }
+
+/* Poster-style title fade: the guitar stays behind both text lines. */
+.track:not(.specs-open) .head{position:relative;isolation:isolate}
+.track:not(.specs-open) .head::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  inset:-84px -100vw -24px;
+  background:linear-gradient(to bottom,rgba(8,8,10,0) 0,rgba(8,8,10,.38) 54px,var(--bg) calc(100% - 24px),var(--bg) 100%);
+}
+.track:not(.specs-open) .stage .photo.stock{
+  top:calc(50% + clamp(30px,5.5dvh,48px));
+}
 </style></head>
 <body>
   <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Collection views"><button data-view="collection" aria-pressed="true">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
