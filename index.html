@@ -40,13 +40,14 @@
 
 /* Specs reveal: rotate into a full-size body detail. */
 .card{overflow-x:hidden}
-.stage{transition:margin-bottom .4s cubic-bezier(.2,.8,.2,1),flex-basis .4s cubic-bezier(.2,.8,.2,1),flex-grow .4s cubic-bezier(.2,.8,.2,1),min-height .4s cubic-bezier(.2,.8,.2,1)}
-.specs-transition .stage .photo.stock{transition:transform .48s cubic-bezier(.2,.8,.2,1),left .48s cubic-bezier(.2,.8,.2,1),top .48s cubic-bezier(.2,.8,.2,1),width .48s cubic-bezier(.2,.8,.2,1)}
+.stage{transition:none}
+.stage .photo.stock{transition:none}
 .specs-open .stage{flex:0 0 clamp(130px,25dvh,220px);min-height:clamp(130px,25dvh,220px);margin-bottom:0}
 .specs-open .stage .photo.stock{width:min(210vw,78dvh,900px);width:min(210cqw,310cqh,900px);left:-28px;top:50%;transform:translate(0%,-50%) translateX(calc(var(--o)*-14%)) rotate(0deg) scale(calc(1 - var(--ao)*.08))}
 .specs-open .stage::after{opacity:0}
 body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dvh,110px));transform:translateY(-50%)}
-.arrow{transition:top .4s cubic-bezier(.2,.8,.2,1),transform .4s cubic-bezier(.2,.8,.2,1)}
+.arrow{transition:none}
+.specs,.chev{transition:none}
 .pager{background:var(--bg)}
 @media(max-width:719px){
   .card[data-id="gsa60"] .stage .photo.stock,.card[data-id="s521"] .stage .photo.stock,.card[data-id="az24s1f"] .stage .photo.stock{top:calc(50% + 21px)}
@@ -173,15 +174,41 @@ function bar(label, value, scale) {
 
 // Specs open/closed is shared by every card, so swiping keeps the same view.
 let specsOpen = store.get('guitars:specs') === '1';
-let specsTransitionTimer;
+let specsAnimations = [];
+function specsFrame(el) {
+  const cs = getComputedStyle(el);
+  if (el.matches('.stage')) {
+    return { flexGrow: '0', flexShrink: '0', flexBasis: cs.height, minHeight: cs.height, marginBottom: cs.marginBottom };
+  }
+  if (el.matches('.photo.stock')) {
+    return { width: cs.width, left: cs.left, top: cs.top, transform: cs.transform };
+  }
+  if (el.matches('.specs')) return { gridTemplateRows: cs.gridTemplateRows };
+  if (el.matches('.arrow')) return { top: cs.top, transform: cs.transform };
+  return { transform: cs.transform };
+}
 function setSpecs(open) {
-  clearTimeout(specsTransitionTimer);
-  track.classList.add('specs-transition');
-  specsTransitionTimer = setTimeout(() => track.classList.remove('specs-transition'), 550);
+  const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches && typeof Element.prototype.animate === 'function';
+  const elements = animate ? [
+    ...Array.from(track.querySelectorAll('.card')).filter(card => {
+      const r = card.getBoundingClientRect();
+      return r.right > -innerWidth && r.left < 2 * innerWidth;
+    }).flatMap(card => Array.from(card.querySelectorAll('.stage, .stage .photo.stock, .specs, .chev'))),
+    ...document.querySelectorAll('.arrow')
+  ] : [];
+  const start = elements.map(specsFrame);
+  specsAnimations.forEach(animation => animation.cancel());
+  specsAnimations = [];
   specsOpen = open;
   store.set('guitars:specs', open ? '1' : '0');
   track.classList.toggle('specs-open', open);
-  track.querySelectorAll('.specs-toggle').forEach((b) => b.setAttribute('aria-expanded', open));
+  track.querySelectorAll('.specs-toggle').forEach(b => b.setAttribute('aria-expanded', open));
+  // Resolve the final container-dependent dimensions before animating anything.
+  const end = elements.map(specsFrame);
+  specsAnimations = elements.map((el, i) => el.animate([start[i], end[i]], {
+    duration: 720,
+    easing: 'cubic-bezier(.45,0,.25,1)'
+  }));
 }
 
 function renderPager() {
