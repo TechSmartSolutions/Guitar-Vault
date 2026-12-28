@@ -20,6 +20,7 @@
 .stage{overflow:visible;min-height:30dvh;flex:1 0 30dvh;position:relative;container-type:size}.stage .photo.stock{width:min(112vw,57dvh,520px);width:min(92cqh,600px);height:auto;inset:auto;position:relative;justify-self:center;align-self:center;max-width:none;transform:translateX(calc(var(--o)*-14%)) rotate(-90deg) scale(calc(1 - var(--ao)*.08));transform-origin:center center;object-fit:contain;filter:drop-shadow(0 8px 9px #0008)}.stage .photo.collection{object-position:center center}.stage .fav{z-index:2}
 .source{font-size:11px;color:var(--muted);display:inline-block;margin-top:8px}.arrow{position:fixed;z-index:4;top:47%;font-size:40px;color:var(--muted);padding:0 12px;line-height:1;opacity:.65}.arrow.prev{left:0}.arrow.next{right:0}@media (max-width:580px){.arrow{font-size:32px;padding:0 6px;opacity:.45}.vault-nav{padding-left:15px;padding-right:15px}}
 @media (prefers-reduced-motion:reduce){.stage .photo.stock{transform:rotate(-90deg)}} 
+.specs-inner .desc{display:block;overflow:visible;padding:0 0 14px;-webkit-line-clamp:unset}
 </style></head>
 <body>
   <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Collection views"><button data-view="collection" aria-pressed="true">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
@@ -97,13 +98,14 @@ function card(g, i) {
         ${bar('Set up', g.setup, SETUP)}
         ${bar('Playability', g.playability, PLAY)}
       </div>
-      ${g.description ? `<p class="desc">${esc(g.description)}</p>` : ''}
+      
       <button class="specs-toggle" aria-expanded="${specsOpen}">
         <span class="eyebrow">Specs &amp; notes</span>
         <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="specs">
         <div class="specs-inner">
+          ${g.description ? `<p class="desc">${esc(g.description)}</p>` : ''}
           <dl class="stats">
             ${stat('Made in', g.country)}
             ${stat('Year', g.year)}
