@@ -37,6 +37,25 @@
   .specs-open .stage{margin-bottom:0}
   .specs-open .stage .photo.stock{width:min(108vw,65dvh,650px);width:min(120cqw,94cqh,650px)}
 }
+
+/* Specs reveal: rotate into a full-size body detail. */
+.card{overflow-x:hidden}
+.stage{transition:margin-bottom .4s cubic-bezier(.2,.8,.2,1),flex-basis .4s cubic-bezier(.2,.8,.2,1),flex-grow .4s cubic-bezier(.2,.8,.2,1),min-height .4s cubic-bezier(.2,.8,.2,1)}
+.specs-transition .stage .photo.stock{transition:transform .48s cubic-bezier(.2,.8,.2,1),left .48s cubic-bezier(.2,.8,.2,1),top .48s cubic-bezier(.2,.8,.2,1),width .48s cubic-bezier(.2,.8,.2,1)}
+.specs-open .stage{flex:0 0 clamp(130px,25dvh,220px);min-height:clamp(130px,25dvh,220px);margin-bottom:0}
+.specs-open .stage .photo.stock{width:min(210vw,78dvh,900px);width:min(210cqw,310cqh,900px);left:-28px;top:50%;transform:translate(0%,-50%) translateX(calc(var(--o)*-14%)) rotate(0deg) scale(calc(1 - var(--ao)*.08))}
+.specs-open .stage::after{opacity:0}
+body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dvh,110px));transform:translateY(-50%)}
+.arrow{transition:top .4s cubic-bezier(.2,.8,.2,1),transform .4s cubic-bezier(.2,.8,.2,1)}
+.pager{background:var(--bg)}
+@media(max-width:719px){
+  .card[data-id="gsa60"] .stage .photo.stock,.card[data-id="s521"] .stage .photo.stock,.card[data-id="az24s1f"] .stage .photo.stock{top:calc(50% + 21px)}
+  .specs-open .card .stage .photo.stock{top:50%;width:min(210vw,78dvh,900px);width:min(210cqw,310cqh,900px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .stage,.arrow,.specs,.specs-transition .stage .photo.stock{transition:none}
+  .specs-open .stage .photo.stock{transform:translate(0%,-50%) rotate(0deg)}
+}
 </style></head>
 <body>
   <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Collection views"><button data-view="collection" aria-pressed="true">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
@@ -154,7 +173,11 @@ function bar(label, value, scale) {
 
 // Specs open/closed is shared by every card, so swiping keeps the same view.
 let specsOpen = store.get('guitars:specs') === '1';
+let specsTransitionTimer;
 function setSpecs(open) {
+  clearTimeout(specsTransitionTimer);
+  track.classList.add('specs-transition');
+  specsTransitionTimer = setTimeout(() => track.classList.remove('specs-transition'), 550);
   specsOpen = open;
   store.set('guitars:specs', open ? '1' : '0');
   track.classList.toggle('specs-open', open);
