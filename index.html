@@ -1,8 +1,337 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guitar Vault</title><style>
-:root{color-scheme:dark;font-family:system-ui,Arial;background:#0b0b0e;color:#f5eee0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 12%,#302719,#0b0b0e 60%);min-height:100vh}header{padding:28px 20px;text-align:center;border-bottom:1px solid #5a4524}h1{letter-spacing:.19em;color:#d6af66;margin:0;font-size:1.8rem}header p{color:#a9a19a;margin:8px 0 0}main{max-width:1050px;margin:auto;padding:24px}nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}button{background:#17171b;border:1px solid #806339;color:#ebd4a5;border-radius:999px;padding:12px 22px;cursor:pointer}button[aria-pressed=true],button:hover{background:#bd9451;color:#111}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:25px}.guitar{background:linear-gradient(145deg,#242125,#111116);border:1px solid #57472d;border-radius:20px;overflow:hidden;min-height:300px}.photo{height:210px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#51432d,#17171b 65%);color:#9f865b;text-align:center;padding:20px}.photo img{width:100%;height:100%;object-fit:contain}.photo img.stock{width:205px;height:auto;max-width:none;max-height:none;transform:rotate(-58deg);filter:drop-shadow(0 8px 9px #0007)}.photo img.collection{filter:drop-shadow(0 6px 8px #0007)}.body{padding:18px}.body h2{font-size:1.1rem;margin:0 0 6px}.body p{color:#c6b8a0;margin:0 0 12px}.tag{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:#d6af66}details{border-top:1px solid #3d342b;padding-top:12px;color:#c6b8a0}summary{cursor:pointer;color:#e8d1a7}.empty{color:#c6b8a0;text-align:center;grid-column:1/-1;padding:45px}footer{text-align:center;color:#8b8072;padding:30px;font-size:.8rem}</style></head>
-<body><header><h1>GUITAR VAULT</h1><p>Collection &amp; wishlist</p></header><main><nav><button id="collection" aria-pressed="true">Collection</button><button id="wishlist" aria-pressed="false">Wishlist</button></nav><div id="grid"></div></main><footer>Static preview • No credentials or live database connection</footer><script>
-const guitars=[{"id":"rg565r","brand":"Ibanez","model":"RG565R","finish":"Neon Purple","status":"collection","notes":"Recently added to Mission Log.","image":"photos/stock/rg565r.png","imageSource":"https://www.ibanez.com/common/product_artist_file/file/p_region_RG565R_PN_00_02.png","imageType":"stock"},{"id":"az24s1f","brand":"Ibanez","model":"AZ24S1F","finish":"Violin Sunburst","status":"collection","notes":"Recently added to Mission Log.","image":"photos/stock/az24s1f.png","imageSource":"https://www.ibanez.com/common/product_artist_file/file/p_region_AZ24S1F_VLS_5N_01.png","imageType":"stock"},{"id":"rg550-1987","brand":"Ibanez","model":"RG550 (1987 original)","finish":"White","status":"collection","year":"1987","pickups":"Stock Ibanez V1/S1/V2","notes":"Original 1987 model, Japanese-made."},{"id":"s521","brand":"Ibanez","model":"S521","finish":"Red burst","status":"collection","year":"2020","pickups":"Seymour Duncan Seth Lovers","notes":"Wizard III neck; setup good.","image":"photos/stock/s521.png","imageSource":"https://www.ibanez.com/common/product_artist_file/file/p_region_S521_BBS_1P_06.png","imageType":"stock"},{"id":"c6","brand":"Schecter","model":"C6 Pro","finish":"Blue-green burst","status":"collection","year":"2023","pickups":"Air Norton","notes":"Setup needs improvement.","image":"photos/out/c6-pro.webp","imageType":"collection"},{"id":"rgat62","brand":"Ibanez","model":"RGA T62 (RGAT64)","finish":"Matte blue","status":"collection","year":"2018","pickups":"Fishman Fluence Moderns","notes":"Playability and setup need attention.","image":"photos/out/rga-t62.webp","imageType":"collection"},{"id":"gsa60","brand":"Ibanez","model":"GSA60","finish":"Sunburst","status":"collection","year":"2011","pickups":"DiMarzio Tone Zone & Fat60s","notes":"Exceptional playability.","image":"photos/stock/gsa60.png","imageSource":"https://www.ibanez.com/common/product_artist_file/file/p_region_GSA60_BS_5A_01.png","imageType":"stock"},{"id":"dk3","brand":"Jackson","model":"DK3 HSS","finish":"Natural","status":"collection","year":"2017","pickups":"Seymour Duncan TB6 & Flat Strats","notes":"Locking tremolo; setup needs improvement.","image":"photos/out/dk3.webp","imageType":"collection"},{"id":"h101","brand":"ESP LTD","model":"H101FM","finish":"Honey sunburst","status":"collection","year":"2008","pickups":"Epiphone ProBucker 2 & 3","notes":"Gold hardware; setup needs improvement.","image":"photos/out/ltd.webp","imageType":"collection"},{"id":"genesis","brand":"Ibanez","model":"Genesis RG550","finish":"Black","status":"collection","year":"2025","pickups":"Stock V7/S1/V8","notes":"Japanese Genesis reissue; Edge tremolo.","image":"photos/stock/genesis.png","imageSource":"https://www.ibanez.com/common/product_artist_file/file/p_region_RG550_BK_00_04.png","imageType":"stock"}];
-// Notion snapshot 2026-12-28; no credentials, serial numbers, or live connection.
-let view='collection';const grid=document.querySelector('#grid');function render(){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.id===view)));const items=guitars.filter(g=>g.status===view);grid.replaceChildren();if(!items.length){grid.innerHTML='<p class="empty">No guitars in this view yet.</p>';return;}for(const g of items){const card=document.createElement('article');card.className='guitar';const photo=document.createElement('div');photo.className='photo';if(g.image){const img=document.createElement('img');img.src=g.image;img.alt=g.brand+' '+g.model;img.className=g.imageType||'';img.loading='lazy';img.onerror=()=>{photo.textContent='Photo coming soon'};photo.append(img)}else photo.textContent='Photo coming soon';const body=document.createElement('div');body.className='body';const tag=document.createElement('div');tag.className='tag';tag.textContent=g.status;const title=document.createElement('h2');title.textContent=g.brand+' '+g.model;const finish=document.createElement('p');finish.textContent=g.finish||'';const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Specs & Notes';const notes=document.createElement('p');notes.textContent=[g.year&&('Year: '+g.year),g.pickups&&('Pickups: '+g.pickups),g.notes].filter(Boolean).join(' · ')||'Specifications pending verification';details.append(summary,notes);if(g.imageSource){const source=document.createElement('a');source.href=g.imageSource;source.target='_blank';source.rel='noopener noreferrer';source.textContent='Manufacturer photo';source.style.cssText='font-size:.75rem;color:#c6b8a0';details.append(source)}body.append(tag,title,finish,details);card.append(photo,body);grid.append(card)}}document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.id;render()});render();
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08080a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Guitars">
+  <title>Guitar Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="public/styles.css">
+<style>
+.vault-nav{position:fixed;z-index:5;top:var(--safe-top);left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(18px,calc((100vw - 440px)/2));background:linear-gradient(#08080af0,#08080a00);white-space:nowrap}
+.vault-title{font-size:14px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.vault-nav nav{display:flex;gap:4px}.vault-nav button{font-size:11px;color:var(--muted);border-radius:20px;padding:7px 11px}.vault-nav button[aria-pressed=true]{background:var(--bg-lift);color:var(--gold);border:1px solid var(--line)}
+.card{padding-top:calc(var(--safe-top) + 57px);overflow-y:auto;scrollbar-width:none}.card::-webkit-scrollbar{display:none}
+.stage{overflow:visible;min-height:30dvh;flex:1 0 30dvh;position:relative}.stage .photo.stock{width:min(112vw,57dvh,520px);height:auto;inset:auto;position:relative;justify-self:center;align-self:center;max-width:none;transform:translateX(calc(var(--o)*-14%)) rotate(-62deg) scale(calc(1 - var(--ao)*.08));transform-origin:center center;object-fit:contain;filter:drop-shadow(0 8px 9px #0008)}.stage .photo.collection{object-position:center center}.stage .fav{z-index:2}
+.source{font-size:11px;color:var(--muted);display:inline-block;margin-top:8px}.arrow{position:fixed;z-index:4;top:47%;font-size:40px;color:var(--muted);padding:0 12px;line-height:1;opacity:.65}.arrow.prev{left:0}.arrow.next{right:0}@media (max-width:580px){.arrow{font-size:32px;padding:0 6px;opacity:.45}.vault-nav{padding-left:15px;padding-right:15px}}
+@media (prefers-reduced-motion:reduce){.stage .photo.stock{transform:rotate(-62deg)}} 
+</style></head>
+<body>
+  <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Collection views"><button data-view="collection" aria-pressed="true">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
+  <main class="track" id="track" aria-live="polite">
+    <div class="state" id="state">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Tuning up&hellip;</p>
+    </div>
+  </main>
+
+  <nav class="pager" id="pager" aria-label="Guitars"></nav>
+  <div class="toast" id="toast" role="status"></div>
+<button class="arrow prev" id="prev" aria-label="Previous guitar">‹</button><button class="arrow next" id="next" aria-label="Next guitar">›</button>
+
+  <script type="module">
+const track = document.getElementById('track');
+const pager = document.getElementById('pager');
+const toastEl = document.getElementById('toast');
+
+const MAX_DOTS = 15;
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>';
+
+const allGuitars = [{"id":"rg565r","brand":"Ibanez","model":"RG565R","finish":"Neon Purple","status":"collection","notes":null,"image":"photos/stock/rg565r.png","imageSource":"https://www.ibanez.com/common/product_artist_file/file/p_region_RG565R_PN_00_02.png","imageType":"stock","name":"Ibanez RG565R - Neon Purple","photo":"photos/stock/rg565r.png","description":"Neon Purple finish","country":null,"year":null,"pickups":null,"action":null,"setup":null,"playability":null,"nextSteps":null,"serial":null,"favorite":false},{"id":"az24s1f","brand":"Ibanez","model":"AZ24S1F","finish":"Violin Sunburst","status":"collection","notes":null,"image":"photos/stock/az24s1f.png","imageSource":"https://www.ibanez.com/common/product_artist_file/file/p_region_AZ24S1F_VLS_5N_01.png","imageType":"stock","name":"Ibanez AZ24S1F - Violin Sunburst","photo":"photos/stock/az24s1f.png","description":"Violin Sunburst finish","country":null,"year":null,"pickups":null,"action":null,"setup":null,"playability":null,"nextSteps":null,"serial":null,"favorite":false},{"id":"rg550-1987","brand":"Ibanez","model":"RG550 (1987 original)","finish":"White","status":"collection","year":"1987","pickups":"Stock Ibanez V1/S1/V2","notes":"Purchased Oct 2026. Original 1987 model, distinct from the 2025 Genesis RG550 reissue.","name":"Ibanez RG550 (1987 original)","photo":null,"description":"An original 1987 Ibanez RG550 in white with a black pickguard, maple neck, HSH pickup layout and a double-locking Floyd Rose-style tremolo. Sits in a plush-lined hard case.","country":"Japan","action":null,"setup":null,"playability":null,"nextSteps":null,"serial":null,"favorite":false},{"id":"s521","brand":"Ibanez","model":"S521","finish":"Red burst","status":"collection","year":"2020","pickups":"Seymour Duncan Seth Lovers","notes":"Wizard III neck","image":"photos/stock/s521.png","imageSource":"https://www.ibanez.com/common/product_artist_file/file/p_region_S521_BBS_1P_06.png","imageType":"stock","name":"Ibanez S521","photo":"photos/stock/s521.png","description":"The Ibanez S is famous for its thin, carved body, and this one wears a deep red burst. Light and comfortable with a Wizard III neck, and fitted with Seth Lover humbuckers for a vintage, PAF-style voice.","country":"Indonesia","action":null,"setup":"Good","playability":"Comfortable","nextSteps":null,"serial":"••••5035","favorite":false},{"id":"c6","brand":"Schecter","model":"C6 Pro","finish":"Blue-green burst","status":"collection","year":"2023","pickups":"Air Norton","notes":"Ultra Thin C neck profile","image":"photos/out/c6-pro.webp","imageType":"collection","name":"Schecter C6 Pro","photo":"photos/out/c6-pro.webp","description":"A burl top in a vivid blue-green burst makes this one of the most striking guitars in the collection. An ultra-thin C neck and a pair of humbuckers make it fast and versatile, from clean to heavy.","country":"Indonesia","action":"1.25/1.25","setup":"Needs Improvement","playability":null,"nextSteps":null,"serial":"••••0484","favorite":false},{"id":"rgat62","brand":"Ibanez","model":"RGA T62 (RGAT64)","finish":"Matte blue","status":"collection","year":"2018","pickups":"Fishman Fluence Moderns","notes":"Wizard III neck; playability issues suspected setup-related; not fully happy with it","image":"photos/out/rga-t62.webp","imageType":"collection","name":"Ibanez RGA T62","photo":"photos/out/rga-t62.webp","description":"A modern RGA with an arched top in a matte blue finish, built around Fishman Fluence Modern pickups. Tight, articulate and noise-free, aimed squarely at high-gain rhythm work, with a slim Wizard III neck.","country":"Indonesia","action":null,"setup":"Needs Improvement","playability":"Uncomfortable","nextSteps":"Level under tension","serial":"••••0409","favorite":false},{"id":"gsa60","brand":"Ibanez","model":"GSA60","finish":"Sunburst","status":"collection","year":"2011","pickups":"Dimarzio Tone Zone & Fat60s","notes":"Finds Tone Zone too muddy, wishes he'd kept the Duncan Invader","image":"photos/stock/gsa60.png","imageSource":"https://www.ibanez.com/common/product_artist_file/file/p_region_GSA60_BS_5A_01.png","imageType":"stock","name":"Ibanez GSA60","photo":"photos/stock/gsa60.png","description":"Ibanez's affordable S-style, with a thin, light body in a sunburst finish. The HSS layout pairs a Tone Zone bridge humbucker with Fat 60s single-coils, covering plenty of ground from glassy cleans to crunch.","country":"Indonesia","action":"1.05/1","setup":"Excellent","playability":"Exceptional","nextSteps":null,"serial":"••••2975","favorite":false},{"id":"dk3","brand":"Jackson","model":"DK3 HSS","finish":"Natural","status":"collection","year":"2017","pickups":"Seymour Duncan TB6 & Flat Strats","notes":null,"image":"photos/out/dk3.webp","imageType":"collection","name":"Jackson DK3 HSS","photo":"photos/out/dk3.webp","description":"A natural-finish Dinky-style superstrat with a locking Floyd Rose. Flat Strat single-coils in the neck and middle and a TB-6 humbucker in the bridge give it clean Strat-like tones and a hot, aggressive lead voice.","country":"Mexico","action":null,"setup":"Needs Improvement","playability":"Comfortable","nextSteps":null,"serial":"••••0922","favorite":false},{"id":"h101","brand":"ESP LTD","model":"H101FM","finish":"Honey sunburst","status":"collection","year":"2008","pickups":"Epiphone ProBucker 2 & 3","notes":null,"image":"photos/out/ltd.webp","imageType":"collection","name":"LTD H101FM","photo":"photos/out/ltd.webp","description":"An LTD with a flamed maple top in a honey sunburst, gold hardware and a string-through tune-o-matic bridge. Twin humbuckers with a push-pull coil split go from full, warm humbucker tones to brighter single-coil sounds.","country":"China","action":null,"setup":"Needs Improvement","playability":null,"nextSteps":null,"serial":"••••0290","favorite":false},{"id":"genesis","brand":"Ibanez","model":"Genesis RG550","finish":"Black","status":"collection","year":"2025","pickups":"Stock V7/S1/V8","notes":"Legendary, super easy to play neck","image":"photos/stock/genesis.png","imageSource":"https://www.ibanez.com/common/product_artist_file/file/p_region_RG550_BK_00_04.png","imageType":"stock","name":"Ibanez Genesis RG550","photo":"photos/stock/genesis.png","description":"A reissue of the 1987 original that defined the shred guitar. Ultra-thin Wizard-style neck, 24 jumbo frets, a double-locking Edge trem and an HSH layout voiced by the V7, S1 and V8 pickups.","country":"Japan","action":"1.2/1","setup":"Needs Improvement","playability":"Comfortable","nextSteps":null,"serial":"••••0116","favorite":false}];
+let guitars = [];
+let view = 'collection';
+let current = 0;
+
+const esc = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+const money = (n) =>
+  n == null ? null : n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+const store = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+};
+
+// ---------- Rendering ----------
+
+function stat(label, value, { unit, chip } = {}) {
+  if (value == null || value === '') {
+    return `<div class="stat"><dt>${label}</dt><dd class="empty">&mdash;</dd></div>`;
+  }
+  let v = esc(value);
+  if (unit && /^[\d.\s/]+$/.test(value)) v += `<span class="unit">${unit}</span>`;
+  if (chip) {
+    const cls = value === 'Good' ? 'good' : value === 'Unknown' ? '' : 'bad';
+    v = `<span class="chip ${cls}">${v}</span>`;
+  }
+  return `<div class="stat"><dt>${label}</dt><dd title="${esc(value)}">${v}</dd></div>`;
+}
+
+function card(g, i) {
+  const title = g.model || g.name || 'Untitled'; // brand is shown above it, so the title is just the model
+  const visual = g.photo
+    ? `<img class="photo loading ${g.imageType === 'stock' ? 'stock' : 'collection'}" src="${esc(g.photo)}" alt="${esc(title)}" ${i > 1 ? 'loading="lazy"' : ''} decoding="async" draggable="false">`
+    : `<div class="placeholder" aria-hidden="true">${esc((g.brand || title).charAt(0))}</div>`;
+
+  return `
+  <article class="card" data-id="${esc(g.id)}" aria-label="${esc(title)}">
+    <div class="stage">
+      ${visual}
+      <button class="fav" aria-pressed="${g.favorite}" aria-label="Favorite">${STAR}</button>
+    </div>
+    <div class="details">
+      <header class="head">
+        <div>
+          ${g.brand ? `<p class="eyebrow">${esc(g.brand)}</p>` : ''}
+          <h2 class="name">${esc(title)}</h2>
+        </div>
+        ${g.resaleValue != null ? `<div class="value"><p class="eyebrow">Value</p><strong>${money(g.resaleValue)}</strong></div>` : ''}
+      </header>
+      <div class="bars">
+        ${bar('Set up', g.setup, SETUP)}
+        ${bar('Playability', g.playability, PLAY)}
+      </div>
+      ${g.description ? `<p class="desc">${esc(g.description)}</p>` : ''}
+      <button class="specs-toggle" aria-expanded="${specsOpen}">
+        <span class="eyebrow">Specs &amp; notes</span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="specs">
+        <div class="specs-inner">
+          <dl class="stats">
+            ${stat('Made in', g.country)}
+            ${stat('Year', g.year)}
+            ${stat('Pickups', g.pickups)}
+            ${stat('Action', g.action, { unit: 'mm' })}
+            ${stat('Serial (last 4)', g.serial)}
+            ${stat('Finish', g.finish)}
+          </dl>
+          ${g.notes ? `<p class="notes"><span class="eyebrow">Notes</span>${esc(g.notes)}</p>` : ''}
+          ${g.nextSteps ? `<p class="notes"><span class="eyebrow">Next steps</span>${esc(g.nextSteps)}</p>` : ''}
+          ${g.imageSource ? `<a class="source" href="${esc(g.imageSource)}" target="_blank" rel="noopener noreferrer">Manufacturer photo</a>` : ''}
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+
+// Thin segmented rating bars, always shown (grey "Not rated" when the Notion field is empty).
+// Scales run worst to best; the bar has one segment per option. "great" (top tier) glows.
+const SETUP = { Poor: 'bad', 'Needs Improvement': 'ok', Good: 'good', Excellent: 'good great' };
+const PLAY = { Uncomfortable: 'bad', Comfortable: 'good', Exceptional: 'good great' };
+function bar(label, value, scale) {
+  const options = Object.keys(scale);
+  const level = options.indexOf(value) + 1; // 0 when empty or unknown
+  const cls = scale[value] ?? 'unrated';
+  const segs = options.map((_, i) => `<i class="${i < level ? 'on' : ''}"></i>`).join('');
+  return `<div class="playbar ${cls}" role="img" aria-label="${label}: ${esc(value || 'not rated')}">
+          <span class="eyebrow">${label}</span>
+          <span class="segs" aria-hidden="true">${segs}</span>
+          <span class="pv">${esc(value || 'Not rated')}</span>
+        </div>`;
+}
+
+// Specs open/closed is shared by every card, so swiping keeps the same view.
+let specsOpen = store.get('guitars:specs') === '1';
+function setSpecs(open) {
+  specsOpen = open;
+  store.set('guitars:specs', open ? '1' : '0');
+  track.classList.toggle('specs-open', open);
+  track.querySelectorAll('.specs-toggle').forEach((b) => b.setAttribute('aria-expanded', open));
+}
+
+function renderPager() {
+  if (guitars.length <= 1) return (pager.innerHTML = '');
+  if (guitars.length > MAX_DOTS) {
+    pager.innerHTML = `<span class="count">${current + 1} / ${guitars.length}</span>`;
+    return;
+  }
+  pager.innerHTML = guitars
+    .map((g, i) => `<button class="dot" data-i="${i}" aria-label="${esc(g.name || `Guitar ${i + 1}`)}" aria-current="${i === current}"></button>`)
+    .join('');
+}
+
+function render() {
+  if (!guitars.length) {
+    track.innerHTML = '<div class="state"><p>No guitars in this view yet.</p></div>'; pager.innerHTML = '';
+    return;
+  }
+  // Looping: a copy of the last card sits before the first, and a copy of the first after
+  // the last. Landing on a copy jumps silently to the real card (see settle()).
+  const n = guitars.length;
+  const cards = guitars.map(card);
+  track.innerHTML = n > 1 ? card(guitars[n - 1], n) + cards.join('') + card(guitars[0], n) : cards.join('');
+  track.classList.toggle('specs-open', specsOpen);
+  track.querySelectorAll('img.photo').forEach((img) => {
+    const show = () => img.classList.remove('loading');
+    if (img.complete) return show();
+    img.addEventListener('load', () => {
+      show();
+      img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' });
+    }, { once: true });
+    img.addEventListener('error', show, { once: true });
+  });
+
+  current = 0; // always open on the top-rated guitar
+  track.scrollLeft = slot(current) * track.clientWidth;
+  renderPager();
+  updateOffsets();
+  fitNames();
+}
+
+// Keep each guitar name on one line: shrink it until it fits the header width.
+function fitNames() {
+  track.querySelectorAll('.name').forEach((el) => {
+    el.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth && size > 15) {
+      size -= 1;
+      el.style.fontSize = size + 'px';
+    }
+  });
+}
+document.fonts?.ready.then(() => fitNames()); // re-measure once Inter has loaded
+
+function renderError() {
+  track.innerHTML = `
+    <div class="state">
+      <p>Couldn't reach the collection.</p>
+      <button id="retry">Try again</button>
+    </div>`;
+  document.getElementById('retry').onclick = load;
+}
+
+// ---------- Carousel motion ----------
+
+const looping = () => guitars.length > 1;
+const slot = (i) => (looping() ? i + 1 : i);          // real index -> DOM position
+const real = (pos) => {                               // DOM position -> real index
+  const n = guitars.length;
+  return looping() ? (((pos - 1) % n) + n) % n : pos;
+};
+
+let ticking = false;
+function updateOffsets() {
+  ticking = false;
+  const w = track.clientWidth || 1;
+  const pos = track.scrollLeft / w;
+  track.querySelectorAll('.card').forEach((el, i) => {
+    const o = Math.max(-1, Math.min(1, i - pos));
+    el.style.setProperty('--o', o.toFixed(3));
+    el.style.setProperty('--ao', Math.abs(o).toFixed(3));
+  });
+
+  const idx = real(Math.round(pos));
+  if (idx !== current && guitars[idx]) {
+    current = idx;
+    if (guitars.length > MAX_DOTS) {
+      pager.querySelector('.count').textContent = `${current + 1} / ${guitars.length}`;
+    } else {
+      pager.querySelectorAll('.dot').forEach((d, i) => d.setAttribute('aria-current', i === current));
+    }
+  }
+}
+
+// Once scrolling stops on a copy card, jump to its real twin (identical, so the jump is invisible).
+function settle() {
+  if (!looping()) return;
+  const w = track.clientWidth;
+  const pos = Math.round(track.scrollLeft / w);
+  if (pos === 0 || pos === guitars.length + 1) {
+    track.scrollTo({ left: slot(real(pos)) * w, behavior: 'instant' });
+    updateOffsets();
+  }
+}
+
+let settleTimer;
+track.addEventListener('scroll', () => {
+  if (!ticking) { ticking = true; requestAnimationFrame(updateOffsets); }
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(settle, 120); // fallback for browsers without scrollend
+}, { passive: true });
+track.addEventListener('scrollend', () => { clearTimeout(settleTimer); settle(); });
+
+window.addEventListener('resize', () => {
+  track.scrollLeft = slot(current) * track.clientWidth;
+  updateOffsets();
+  fitNames();
+});
+
+const goTo = (i) => track.scrollTo({ left: slot(i) * track.clientWidth, behavior: 'smooth' });
+// Step from the current position; stepping past either end lands on a copy and wraps.
+const step = (d) => {
+  const w = track.clientWidth;
+  const max = looping() ? guitars.length + 1 : guitars.length - 1;
+  const pos = Math.max(0, Math.min(max, Math.round(track.scrollLeft / w) + d));
+  track.scrollTo({ left: pos * w, behavior: 'smooth' });
+};
+
+pager.addEventListener('click', (e) => {
+  const dot = e.target.closest('.dot');
+  if (dot) goTo(Number(dot.dataset.i));
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'ArrowLeft') step(-1);
+});
+
+// ---------- Favorite (optimistic, serialized per guitar) ----------
+
+// Save favorites only on this device; no Notion connection.
+
+function paintFav(id, on) {
+  // Also updates the looping copy of this card, if any.
+  track.querySelectorAll(`.card[data-id="${CSS.escape(id)}"] .fav`).forEach((b) => b.setAttribute('aria-pressed', on));
+}
+
+function saveFavorite(id, favorite) { store.set('guitars:favorite:'+id, favorite ? '1' : '0'); }
+
+track.addEventListener('click', (e) => {
+  if (e.target.closest('.specs-toggle')) return setSpecs(!specsOpen);
+
+  const btn = e.target.closest('.fav');
+  if (!btn) return;
+  const g = guitars.find((x) => x.id === btn.closest('.card').dataset.id);
+  if (!g) return;
+
+  const next = !g.favorite;
+  g.favorite = next;
+  paintFav(g.id, next);
+  btn.classList.remove('pop');
+  void btn.offsetWidth; // restart animation
+  if (next) btn.classList.add('pop');
+  navigator.vibrate?.(8);
+
+  saveFavorite(g.id, next);
+});
+
+let toastTimer;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+}
+
+// ---------- Boot ----------
+
+function load() {
+  allGuitars.forEach(g => { const saved = store.get('guitars:favorite:'+g.id); if(saved!==null) g.favorite=saved==='1'; });
+  guitars = allGuitars.filter(g=>g.status===view);
+  render();
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));load();}));
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+load();
+
+</script>
+</body>
+</html>
