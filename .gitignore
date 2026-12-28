@@ -2,7 +2,6 @@ node_modules/
 .env
 .vercel/
 tools/.venv/
-photos/out/_*.jpg
 
 .env.*
 !.env.example
