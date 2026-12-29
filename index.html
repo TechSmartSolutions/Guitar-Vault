@@ -98,6 +98,7 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 .specs-open .specs-inner{padding-top:14px}
 .stats{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 .stats-column{display:flex;flex-direction:column;gap:7px;min-width:0;margin:0}
+.head,.stage{cursor:pointer}
 </style></head>
 <body>
   <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Collection views"><button data-view="collection" aria-pressed="true">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
@@ -420,8 +421,21 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ---------- Specs interaction ----------
+// Tap the heading or guitar image to toggle; a swipe must not trigger it.
+let specsTapStart = null;
+let specsTapMoved = false;
+track.addEventListener('pointerdown', (e) => {
+  specsTapMoved = false;
+  specsTapStart = { x: e.clientX, y: e.clientY };
+}, { passive: true });
+track.addEventListener('pointermove', (e) => {
+  if (specsTapStart && Math.hypot(e.clientX - specsTapStart.x, e.clientY - specsTapStart.y) > 10) specsTapMoved = true;
+}, { passive: true });
+track.addEventListener('pointercancel', () => { specsTapMoved = true; specsTapStart = null; });
+track.addEventListener('pointerup', () => { specsTapStart = null; });
 track.addEventListener('click', (e) => {
-  if (e.target.closest('.specs-toggle')) setSpecs(!specsOpen);
+  if (e.detail !== 0 && specsTapMoved) return;
+  if (e.target.closest('.head, .stage')) setSpecs(!specsOpen);
 });
 
 let toastTimer;
