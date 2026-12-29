@@ -96,6 +96,7 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 .head .specs-toggle .chev{margin:0;width:22px;height:22px}
 .head .specs-toggle:focus-visible{outline:1px solid var(--gold);border-radius:8px}
 .specs-open .specs-inner{padding-top:14px}
+@media (min-height:601px){.stats{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
 </style></head>
 <body>
   <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Collection views"><button data-view="collection" aria-pressed="true">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
