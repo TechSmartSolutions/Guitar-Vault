@@ -302,12 +302,12 @@ const allSongs = [
   {
     "title": "Rain",
     "artist": "Trivium",
-    "externalYoutube": "https://www.youtube.com/watch?v=bJq73YEkHrY"
+    "youtube": "https://www.youtube.com/watch?v=bJq73YEkHrY"
   },
   {
     "title": "Through Struggle",
     "artist": "As I Lay Dying",
-    "externalYoutube": "https://www.youtube.com/watch?v=WIWWukpu_DY"
+    "youtube": "https://www.youtube.com/watch?v=WIWWukpu_DY"
   }
 ];
 let guitars = [];
@@ -521,7 +521,7 @@ function renderSongs() {
         <div class="cassette-paper">
           <header class="cassette-header"><h1>Songs to Learn</h1><p><span>Guitar Vault • Mixtape</span><span>${allSongs.length} tracks</span></p></header>
           <ol class="song-list">
-            ${allSongs.map((s,i)=>`<li>${s.externalYoutube ? `<a class="cassette-row" href="${esc(s.externalYoutube)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none" aria-label="Open ${esc(s.title)} on YouTube">` : `<button class="cassette-row" data-song-index="${i}" aria-current="false">`}<span class="cassette-marker">${String(i+1).padStart(2,'0')}</span><span><span class="song-title">${esc(s.title)}</span>${s.artist ? `<span class="song-artist">${esc(s.artist)}${s.externalYoutube ? ' · YouTube ↗' : ''}</span>` : ''}</span>${s.externalYoutube ? '</a>' : '</button>'}</li>`).join('')}
+            ${allSongs.map((s,i)=>`<li><button class="cassette-row" data-song-index="${i}" aria-current="false"><span class="cassette-marker">${String(i+1).padStart(2,'0')}</span><span><span class="song-title">${esc(s.title)}</span>${s.artist ? `<span class="song-artist">${esc(s.artist)}</span>` : ''}</span></button></li>`).join('')}
           </ol>
         </div>
       </div>
