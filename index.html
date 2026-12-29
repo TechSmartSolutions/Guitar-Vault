@@ -113,9 +113,7 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 .songs-panel .empty-songs{color:var(--muted);font-size:14px;line-height:1.5}
 .retro-tv{flex:0 0 auto;border-radius:16px;padding:10px 10px 9px;background:linear-gradient(145deg,#4b4843,#211f1c 48%,#141312);border:1px solid #696157;box-shadow:inset 0 1px 1px #ffffff35,0 5px 14px #0009}
 .tv-screen{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;min-height:200px;border:8px solid #151514;border-radius:17px / 13px;background:#080e0b;box-shadow:0 0 0 1px #69645b}
-.tv-screen iframe,.tv-screen img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.tv-play{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center}
-.tv-play span{position:relative;display:grid;place-items:center;width:64px;height:44px;border-radius:12px;background:#000b;color:#fff;font-size:20px}
+.tv-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .tv-now{text-align:center;padding-top:8px}
 .tv-track-number{color:#b8cfac;font-size:10px;font-family:monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
 .tv-song-title{color:#e8f2d9;font-size:clamp(17px,5vw,23px);font-weight:500;line-height:1.15;overflow-wrap:anywhere}
@@ -546,24 +544,16 @@ function renderSongs() {
   pager.innerHTML = '';
 }
 
-// Plays a song inside the TV. Until something is tapped, only the thumbnail loads.
+// The real YouTube player is always in the TV, so one tap anywhere on the video plays it.
 function showVideo(song, play) {
-  const screen = document.getElementById('tv-screen');
   const id = new URL(song.youtube).searchParams.get('v');
-  const el = document.createElement(play ? 'iframe' : 'button');
-  if (play) {
-    el.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0`;
-    el.title = song.title;
-    el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    el.allowFullscreen = true;
-    el.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube rejects embeds that send no referrer
-  } else {
-    el.className = 'tv-play';
-    el.setAttribute('aria-label', 'Play ' + song.title);
-    el.innerHTML = `<img src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg" alt=""><span aria-hidden="true">▶</span>`;
-    el.addEventListener('click', () => showVideo(song, true));
-  }
-  screen.replaceChildren(el);
+  const frame = document.createElement('iframe');
+  frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?playsinline=1&rel=0${play ? '&autoplay=1' : ''}`;
+  frame.title = song.title;
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube rejects embeds that send no referrer
+  document.getElementById('tv-screen').replaceChildren(frame);
 }
 
 function selectSong(index, scroll=false, play=false) {
