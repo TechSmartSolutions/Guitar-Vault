@@ -139,6 +139,7 @@ function stat(label, value, { unit, chip } = {}) {
     return `<div class="stat"><dt>${label}</dt><dd class="empty">&mdash;</dd></div>`;
   }
   let v = esc(value).replace(/\n/g, '<br>');
+  if (label === 'Pickups') v = v.replace(/(^|<br>)(Bridge|Middle and neck|Middle|Neck|Neck and bridge|Bridge and neck):/gi, '$1<span style="color:var(--muted)">$2:</span>');
   if (unit && /^[\d.\s/]+$/.test(value)) v += `<span class="unit">${unit}</span>`;
   if (chip) {
     const cls = value === 'Good' ? 'good' : value === 'Unknown' ? '' : 'bad';
