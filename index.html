@@ -68,9 +68,22 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
   inset:-84px -100vw -24px;
   background:linear-gradient(to bottom,rgba(8,8,10,0) 0,rgba(8,8,10,.38) 54px,var(--bg) calc(100% - 24px),var(--bg) 100%);
 }
+/* Fill the newly available poster height from just beneath the navigation to the title fade. */
 .track:not(.specs-open) .stage .photo.stock{
-  top:calc(50% + clamp(30px,5.5dvh,48px));
+  width:min(185vw,100dvh);
+  width:calc((100cqh + 18px) / var(--poster-projection, 1.02));
+  top:calc(50% + 12px);
 }
+.head{align-items:center;gap:8px}
+.head > div:first-child{flex:1}
+.head .specs-toggle{
+  flex:0 0 44px;width:44px;height:44px;min-height:44px;
+  display:grid;place-items:center;margin:0;padding:0;border:0;
+  text-shadow:none;
+}
+.head .specs-toggle .chev{margin:0;width:22px;height:22px}
+.head .specs-toggle:focus-visible{outline:1px solid var(--gold);border-radius:8px}
+.specs-open .specs-inner{padding-top:14px}
 </style></head>
 <body>
   <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Collection views"><button data-view="collection" aria-pressed="true">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
@@ -141,16 +154,10 @@ function card(g, i) {
           <h2 class="name">${esc(g.role || title)}</h2>
         </div>
         ${g.resaleValue != null ? `<div class="value"><p class="eyebrow">Value</p><strong>${money(g.resaleValue)}</strong></div>` : ''}
+        <button class="specs-toggle" aria-label="Toggle guitar specifications and notes" aria-expanded="${specsOpen}">
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
       </header>
-      <div class="bars">
-        ${bar('Set up', g.setup, SETUP)}
-        ${bar('Playability', g.playability, PLAY)}
-      </div>
-      
-      <button class="specs-toggle" aria-expanded="${specsOpen}">
-        <span class="eyebrow">Specs &amp; notes</span>
-        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
       <div class="specs">
         <div class="specs-inner">
           ${g.description ? `<p class="desc">${esc(g.description)}</p>` : ''}
@@ -167,22 +174,6 @@ function card(g, i) {
       </div>
     </div>
   </article>`;
-}
-
-// Thin segmented rating bars, always shown (grey "Not rated" when the Notion field is empty).
-// Scales run worst to best; the bar has one segment per option. "great" (top tier) glows.
-const SETUP = { Poor: 'bad', 'Needs Improvement': 'ok', Good: 'good', Excellent: 'good great' };
-const PLAY = { Uncomfortable: 'bad', Comfortable: 'good', Exceptional: 'good great' };
-function bar(label, value, scale) {
-  const options = Object.keys(scale);
-  const level = options.indexOf(value) + 1; // 0 when empty or unknown
-  const cls = scale[value] ?? 'unrated';
-  const segs = options.map((_, i) => `<i class="${i < level ? 'on' : ''}"></i>`).join('');
-  return `<div class="playbar ${cls}" role="img" aria-label="${label}: ${esc(value || 'not rated')}">
-          <span class="eyebrow">${label}</span>
-          <span class="segs" aria-hidden="true">${segs}</span>
-          <span class="pv">${esc(value || 'Not rated')}</span>
-        </div>`;
 }
 
 // Specs open/closed is shared by every card, so swiping keeps the same view.
@@ -242,7 +233,15 @@ function render() {
   track.innerHTML = n > 1 ? card(guitars[n - 1], n) + cards.join('') + card(guitars[0], n) : cards.join('');
   track.classList.toggle('specs-open', specsOpen);
   track.querySelectorAll('img.photo').forEach((img) => {
-    const show = () => img.classList.remove('loading');
+    const show = () => {
+      if (img.classList.contains('stock') && img.naturalWidth > 0) {
+        // Project the source image's aspect ratio through the 60-degree poster rotation.
+        // This lets every headstock start at a consistent height, regardless of body shape.
+        const projection = Math.sin(Math.PI / 3) + Math.cos(Math.PI / 3) * img.naturalHeight / img.naturalWidth;
+        img.style.setProperty('--poster-projection', projection.toFixed(5));
+      }
+      img.classList.remove('loading');
+    };
     if (img.complete) return show();
     img.addEventListener('load', () => {
       show();
