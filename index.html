@@ -168,6 +168,19 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
   .track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .stage::before,
   .track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .stage::after{transform:none}
 }
+
+/* Preserve the floor pool beneath the guitar while maintaining readable labels. */
+.track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .head::before{
+  inset:-16px -20px -11px;
+  background:linear-gradient(to right,rgba(8,8,10,.60),rgba(8,8,10,.28) 48%,rgba(8,8,10,.06));
+  -webkit-mask-image:linear-gradient(to bottom,transparent,black 29%,black 74%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,black 29%,black 74%,transparent);
+}
+.track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .head .eyebrow,
+.track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .head .name,
+.track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .head .value strong{
+  text-shadow:0 1px 3px #08080a,0 0 8px #08080a,0 0 15px #08080aaa;
+}
 </style></head>
 <body>
   <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Guitar Vault views"><button data-view="songs" aria-pressed="true">Songs</button><button data-view="collection" aria-pressed="false">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
