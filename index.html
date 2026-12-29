@@ -141,6 +141,7 @@ function stat(label, value, { unit, chip, details } = {}) {
     return `<div class="stat"><dt>${label}</dt><dd class="empty">&mdash;</dd></div>`;
   }
   let v = esc(value).replace(/\n/g, '<br>');
+  if (label !== 'Pickups') v = v.replace(/·/g, '<span style="color:var(--muted)">·</span>');
   if (label === 'Pickups') {
     const pickupLine = (line) => esc(line).replace(/^(Bridge|Mid &amp; Neck|Middle &amp; neck|Mid|Middle|Neck|Neck &amp; bridge|Bridge &amp; neck):/i, '<span style="color:var(--muted);font-size:0.82em">$1:</span>');
     v = String(value).split('\n').map((line, i) => {
