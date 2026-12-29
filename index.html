@@ -97,7 +97,7 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 .head .specs-toggle:focus-visible{outline:1px solid var(--gold);border-radius:8px}
 .specs-open .specs-inner{padding-top:14px}
 .stats{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.stats>.stat:last-child{grid-column:2}
+.stats-column{display:flex;flex-direction:column;gap:7px;min-width:0;margin:0}
 </style></head>
 <body>
   <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Collection views"><button data-view="collection" aria-pressed="true">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
@@ -182,13 +182,17 @@ function card(g, i) {
       <div class="specs">
         <div class="specs-inner">
           ${g.description ? `<p class="desc">${esc(g.description)}</p>` : ''}
-          <dl class="stats">
-            ${stat('Pickups', g.pickups, { details: g.pickupDetails })}
-            ${stat('Made in', g.country)}
-            ${stat('Action', g.action, { unit: 'mm' })}
-            ${stat('Year', g.year)}
-            ${stat('Finish', g.finish)}
-          </dl>
+          <div class="stats">
+            <dl class="stats-column">
+              ${stat('Pickups', g.pickups, { details: g.pickupDetails })}
+              ${stat('Action', g.action, { unit: 'mm' })}
+            </dl>
+            <dl class="stats-column">
+              ${stat('Made in', g.country)}
+              ${stat('Year', g.year)}
+              ${stat('Finish', g.finish)}
+            </dl>
+          </div>
           ${g.notes ? `<p class="notes"><span class="eyebrow">Notes</span>${esc(g.notes)}</p>` : ''}
           ${g.nextSteps ? `<p class="notes"><span class="eyebrow">Next steps</span>${esc(g.nextSteps)}</p>` : ''}
         </div>
