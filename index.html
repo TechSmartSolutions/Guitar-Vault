@@ -10,7 +10,7 @@
   <title>Guitar Vault</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="public/styles.css">
 <style>
 .vault-nav{position:fixed;z-index:5;top:var(--safe-top);left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(18px,calc((100vw - 440px)/2));background:linear-gradient(#08080af0,#08080a00);white-space:nowrap}
@@ -107,17 +107,40 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 .trade-stamp{position:absolute;z-index:30;top:51%;left:50%;width:min(86%,380px);height:auto;transform:translate3d(-50%,-50%,1px) translateX(calc(var(--o)*-14%)) rotate(-12deg);opacity:calc(1 - var(--ao)*.7);pointer-events:none;filter:drop-shadow(0 2px 2px #08080a99)}
 .trade-stamp svg{display:block;width:100%;height:auto;pointer-events:none}
 .specs-open .trade-stamp{width:min(78%,310px);top:50%}
-/* Songs are a simple, vertically scrolling list, not part of the carousel. */
-.track.songs-view{display:block;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none}
-.songs-panel{width:min(100%,480px);margin:auto;padding:calc(var(--safe-top) + 76px) 20px calc(var(--safe-bottom) + 24px)}
-.songs-panel h1{font-size:26px;font-weight:300;letter-spacing:-.02em;margin-bottom:20px}
+/* Retro TV and clear plastic cassette case. */
+.track.songs-view{display:block;overflow:hidden;scroll-snap-type:none}
+.songs-panel{width:min(100%,480px);height:100%;margin:auto;padding:calc(var(--safe-top) + 57px) 14px calc(var(--safe-bottom) + 12px);display:flex;flex-direction:column;gap:12px}
 .songs-panel .empty-songs{color:var(--muted);font-size:14px;line-height:1.5}
-.song-list{list-style:none;display:grid;gap:0}
-.song-list li{padding:15px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.song-title{display:block;font-size:16px;font-weight:500}
-.song-artist{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.retro-tv{flex:0 0 auto;border-radius:16px;padding:10px 10px 9px;background:linear-gradient(145deg,#4b4843,#211f1c 48%,#141312);border:1px solid #696157;box-shadow:inset 0 1px 1px #ffffff35,0 5px 14px #0009}
+.tv-screen{position:relative;isolation:isolate;min-height:112px;height:clamp(112px,20dvh,176px);border:8px solid #151514;border-radius:17px / 13px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:7px 14px;background:radial-gradient(ellipse,#23372e,#101d17 70%,#080e0b);box-shadow:inset 0 0 26px #000c,0 0 0 1px #69645b}
+.tv-screen::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:repeating-linear-gradient(0deg,#0003 0 1px,transparent 1px 4px);pointer-events:none}
+.tv-track-number{color:#b8cfac;font-size:10px;font-family:monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+.tv-song-title{color:#e8f2d9;font-size:clamp(17px,5vw,23px);font-weight:500;line-height:1.15;overflow-wrap:anywhere}
+.tv-song-artist{color:#afbda5;font-size:12px;margin-top:5px}
+.tv-controls{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px}
+.tv-controls button,.tv-controls a{min-height:42px;display:grid;place-items:center;padding:7px 11px;border-radius:5px;border:1px solid #756d62;background:linear-gradient(#45413a,#25221f);box-shadow:inset 0 1px 0 #ffffff22;color:#f2eadb;text-decoration:none;font-size:12px;font-weight:500}
+.tv-controls button{min-width:43px;font-size:17px}
+.tv-controls a{flex:1;max-width:190px}
+.tv-controls button:active,.tv-controls a:active{background:#171411}
+.tv-controls :focus-visible,.cassette-row:focus-visible{outline:2px solid #bd3b32;outline-offset:-2px}
+.cassette-case{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:7px;border:1px solid #b1afa5;border-radius:7px;background:linear-gradient(135deg,#a9a9a040,#31312b60 30%,#6d706d70 70%,#dedad260);box-shadow:inset 0 0 0 3px #d0d2ca35,inset 0 2px 5px #fff3,0 5px 16px #0008}
+.cassette-case::after{content:"";pointer-events:none;position:absolute;inset:2px;z-index:3;border-radius:5px;background:linear-gradient(110deg,#fff2 0%,#fff0 17%,#fff0 65%,#fff1 81%,#fff0 85%);box-shadow:inset 0 0 0 1px #fff3}
+.cassette-paper{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#a99c87 #f0e5ca;background:#efe6ce;color:#292a28;border:1px solid #877e6d;border-radius:2px;box-shadow:inset 1px 1px 6px #54492a22}
+.cassette-header{padding:10px 12px 7px;background:linear-gradient(#f6edd8,#e7dac0);border-bottom:3px solid #ad4237}
+.cassette-header h1{font-family:'Caveat','Chalkboard SE','Segoe Print',cursive;font-size:25px;font-weight:600;line-height:1.1;color:#383a32}
+.cassette-header p{display:flex;justify-content:space-between;gap:8px;font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#716652;margin-top:3px}
+.song-list{list-style:none;background:repeating-linear-gradient(0deg,#a99c7d12 0 1px,transparent 1px 4px)}
+.song-list li{border-bottom:1px solid #b9a98b;position:relative}
+.cassette-row{display:grid;grid-template-columns:30px minmax(0,1fr) 16px;gap:7px;align-items:center;width:100%;min-height:57px;padding:6px 9px;text-align:left;color:#303a4a}
+.cassette-row[aria-current="true"]{background:#cb9c3b28;box-shadow:inset 3px 0 #ad4237}
+.cassette-row[aria-current="true"] .cassette-marker{color:#ad4237}
+.cassette-marker{font-size:12px;color:#8b7765;text-align:center}
+.song-number{font:500 14px 'Caveat','Chalkboard SE','Segoe Print',cursive;color:#786c56;border-right:1px solid #b9a98b;align-self:stretch;display:grid;place-items:center}
+.song-title{display:block;font-family:'Caveat','Chalkboard SE','Segoe Print',cursive;font-size:23px;font-weight:600;line-height:1.02;overflow-wrap:anywhere}
+.song-artist{display:block;color:#625c51;font-size:11px;font-weight:500;margin-top:4px}
 [hidden]{display:none!important}
 @media(max-width:380px){.vault-nav{gap:5px;padding-left:10px;padding-right:10px}.vault-title{font-size:11px;letter-spacing:.08em}.vault-nav nav{gap:1px}.vault-nav button{padding:7px 8px}}
+@media(max-height:570px){.songs-panel{gap:7px;padding-top:calc(var(--safe-top) + 49px)}.tv-screen{height:90px;min-height:90px}.cassette-row{min-height:48px}.song-title{font-size:20px}}
 </style></head>
 <body>
   <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Guitar Vault views"><button data-view="songs" aria-pressed="true">Songs</button><button data-view="collection" aria-pressed="false">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
@@ -142,119 +165,148 @@ const allGuitars = [{"id":"az24s1f","brand":"Ibanez","model":"AZ24S1F","finish":
 const allSongs = [
   {
     "title": "For Whom the Bell Tolls",
-    "artist": "Metallica"
+    "artist": "Metallica",
+    "youtube": "https://www.youtube.com/watch?v=B_HSa1dEL9s"
   },
   {
     "title": "Don't Dream It's Over",
-    "artist": "Crowded House"
+    "artist": "Crowded House",
+    "youtube": "https://www.youtube.com/watch?v=J9gKyRmic20"
   },
   {
     "title": "Photograph",
-    "artist": "Def Leppard"
+    "artist": "Def Leppard",
+    "youtube": "https://www.youtube.com/watch?v=D4dHr8evt6k"
   },
   {
     "title": "Round and Round",
-    "artist": "Ratt"
+    "artist": "Ratt",
+    "youtube": "https://www.youtube.com/watch?v=0u8teXR8VE4"
   },
   {
     "title": "Dust in the Wind",
-    "artist": "Kansas"
+    "artist": "Kansas",
+    "youtube": "https://www.youtube.com/watch?v=tH2w6Oxx0kQ"
   },
   {
     "title": "Every Breath You Take",
-    "artist": "The Police"
+    "artist": "The Police",
+    "youtube": "https://www.youtube.com/watch?v=OMOGaugKpzs"
   },
   {
     "title": "(Don't Fear) The Reaper",
-    "artist": "Blue Öyster Cult"
+    "artist": "Blue Öyster Cult",
+    "youtube": "https://www.youtube.com/watch?v=Dy4HA3vUv2c"
   },
   {
     "title": "The Man Who Sold the World",
-    "artist": "David Bowie / Nirvana"
+    "artist": "David Bowie / Nirvana",
+    "youtube": "https://www.youtube.com/watch?v=OgeR2oqZGTs"
   },
   {
     "title": "Who's Crying Now",
-    "artist": "Journey"
+    "artist": "Journey",
+    "youtube": "https://www.youtube.com/watch?v=bdfYJdpB-HA"
   },
   {
     "title": "Harvest Moon",
-    "artist": "Neil Young"
+    "artist": "Neil Young",
+    "youtube": "https://www.youtube.com/watch?v=n2MtEsrcTTs"
   },
   {
     "title": "Barracuda",
-    "artist": "Heart"
+    "artist": "Heart",
+    "youtube": "https://www.youtube.com/watch?v=VdOkQ6THDVw"
   },
   {
     "title": "The Trooper",
-    "artist": "Iron Maiden"
+    "artist": "Iron Maiden",
+    "youtube": "https://www.youtube.com/watch?v=X4bgXH3sJ2Q"
   },
   {
     "title": "Wicked Game",
-    "artist": "Chris Isaak"
+    "artist": "Chris Isaak",
+    "youtube": "https://www.youtube.com/watch?v=jd-qI62gNJM"
   },
   {
     "title": "Heart-Shaped Box",
-    "artist": "Nirvana"
+    "artist": "Nirvana",
+    "youtube": "https://www.youtube.com/watch?v=n6P0SitRwy8"
   },
   {
     "title": "Heaven",
-    "artist": "Bryan Adams"
+    "artist": "Bryan Adams",
+    "youtube": "https://www.youtube.com/watch?v=3eT464L1YRA"
   },
   {
     "title": "No More Tears",
-    "artist": "Ozzy Osbourne"
+    "artist": "Ozzy Osbourne",
+    "youtube": "https://www.youtube.com/watch?v=5foQanhdArA"
   },
   {
     "title": "Heartbreaker",
-    "artist": "Led Zeppelin"
+    "artist": "Led Zeppelin",
+    "youtube": "https://www.youtube.com/watch?v=e5O4073zCKA"
   },
   {
     "title": "Easy Lover",
-    "artist": "Philip Bailey & Phil Collins"
+    "artist": "Philip Bailey & Phil Collins",
+    "youtube": "https://www.youtube.com/watch?v=JkRKT6T0QLg"
   },
   {
     "title": "More Than a Feeling",
-    "artist": "Boston"
+    "artist": "Boston",
+    "youtube": "https://www.youtube.com/watch?v=t4QK8RxCAwo"
   },
   {
     "title": "Rock You Like a Hurricane",
-    "artist": "Scorpions"
+    "artist": "Scorpions",
+    "youtube": "https://www.youtube.com/watch?v=6yP1tcy9a10"
   },
   {
     "title": "Run to You",
-    "artist": "Bryan Adams"
+    "artist": "Bryan Adams",
+    "youtube": "https://www.youtube.com/watch?v=gF5LaVkDhyk"
   },
   {
     "title": "Nothing Else Matters",
-    "artist": "Metallica"
+    "artist": "Metallica",
+    "youtube": "https://www.youtube.com/watch?v=tAGnKpE4NCI"
   },
   {
     "title": "Hold the Line",
-    "artist": "Toto"
+    "artist": "Toto",
+    "youtube": "https://www.youtube.com/watch?v=htgr3pvBr-I"
   },
   {
     "title": "Fallen Leaves",
-    "artist": "Billy Talent"
+    "artist": "Billy Talent",
+    "youtube": "https://www.youtube.com/watch?v=9BXNKyoW_Ow"
   },
   {
     "title": "Surrender",
-    "artist": "Billy Talent"
+    "artist": "Billy Talent",
+    "youtube": "https://www.youtube.com/watch?v=aqP4-dUMkMc"
   },
   {
     "title": "Devil on My Shoulder",
-    "artist": "Billy Talent"
+    "artist": "Billy Talent",
+    "youtube": "https://www.youtube.com/watch?v=bkODPAqcxvQ"
   },
   {
     "title": "Try Honesty",
-    "artist": "Billy Talent"
+    "artist": "Billy Talent",
+    "youtube": "https://www.youtube.com/watch?v=_zssP6w0VWQ"
   },
   {
     "title": "River Below",
-    "artist": "Billy Talent"
+    "artist": "Billy Talent",
+    "youtube": "https://www.youtube.com/watch?v=BnzrtuhPdnI"
   },
   {
     "title": "Nothing to Lose",
-    "artist": "Billy Talent"
+    "artist": "Billy Talent",
+    "youtube": "https://www.youtube.com/watch?v=IYAWtJXU1To"
   }
 ];
 let guitars = [];
@@ -454,14 +506,58 @@ function measurePoster(img) {
   img.style.setProperty('--poster-shift-y', bounds.shiftY.toFixed(3) + '%');
 }
 
+let selectedSong = 0;
 function renderSongs() {
   track.classList.remove('specs-open');
-  track.innerHTML = `<section class="songs-panel"><h1>Songs to Learn</h1>${allSongs.length ?
-    '<ul class="song-list">' + allSongs.map(s => `<li><span class="song-title">${esc(s.title)}</span>${s.artist ? `<span class="song-artist">${esc(s.artist)}</span>` : ''}</li>`).join('') + '</ul>' :
-    '<p class="empty-songs">No songs added yet.</p>'}</section>`;
+  if (!allSongs.length) {
+    track.innerHTML = '<section class="songs-panel"><h1>Songs to Learn</h1><p class="empty-songs">No songs added yet.</p></section>';
+  } else {
+    track.innerHTML = `<section class="songs-panel" aria-label="Songs to Learn">
+      <div class="retro-tv">
+        <div class="tv-screen" aria-live="polite">
+          <div class="tv-track-number" id="tv-track-number"></div>
+          <div class="tv-song-title" id="tv-song-title"></div>
+          <div class="tv-song-artist" id="tv-song-artist"></div>
+        </div>
+        <div class="tv-controls" aria-label="Song navigation">
+          <button id="song-previous" aria-label="Previous song">⏮</button>
+          <a id="song-youtube" target="_blank" rel="noopener noreferrer">▶ Watch on YouTube</a>
+          <button id="song-next" aria-label="Next song">⏭</button>
+        </div>
+      </div>
+      <div class="cassette-case">
+        <div class="cassette-paper">
+          <header class="cassette-header"><h1>Songs to Learn</h1><p><span>Guitar Vault • Mixtape</span><span>${allSongs.length} tracks</span></p></header>
+          <ol class="song-list">
+            ${allSongs.map((s,i)=>`<li><button class="cassette-row" data-song-index="${i}" aria-current="false"><span class="song-number">${String(i+1).padStart(2,'0')}</span><span><span class="song-title">${esc(s.title)}</span>${s.artist ? `<span class="song-artist">${esc(s.artist)}</span>` : ''}</span><span class="cassette-marker" aria-hidden="true">▸</span></button></li>`).join('')}
+          </ol>
+        </div>
+      </div>
+    </section>`;
+    selectSong(selectedSong);
+    document.getElementById('song-previous').addEventListener('click',()=>selectSong(selectedSong-1,true));
+    document.getElementById('song-next').addEventListener('click',()=>selectSong(selectedSong+1,true));
+    track.querySelectorAll('[data-song-index]').forEach(b=>b.addEventListener('click',()=>selectSong(Number(b.dataset.songIndex))));
+  }
   track.scrollTop = 0;
   track.scrollLeft = 0;
   pager.innerHTML = '';
+}
+
+function selectSong(index, scroll=false) {
+  if (!allSongs.length) return;
+  selectedSong = (index + allSongs.length) % allSongs.length;
+  const song = allSongs[selectedSong];
+  document.getElementById('tv-track-number').textContent = 'Selected track ' + String(selectedSong+1).padStart(2,'0') + ' / ' + allSongs.length;
+  document.getElementById('tv-song-title').textContent = song.title;
+  document.getElementById('tv-song-artist').textContent = song.artist || '';
+  const link = document.getElementById('song-youtube');
+  link.href = song.youtube || 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.title + ' ' + (song.artist || ''));
+  link.setAttribute('aria-label', 'Watch ' + song.title + ' on YouTube');
+  track.querySelectorAll('[data-song-index]').forEach((row,i)=>{
+    row.setAttribute('aria-current',String(i===selectedSong));
+    if (scroll && i===selectedSong) row.scrollIntoView({block:'nearest'});
+  });
 }
 
 function render() {
