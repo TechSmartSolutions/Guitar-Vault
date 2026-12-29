@@ -133,6 +133,30 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 @media(max-width:380px){.vault-nav{gap:5px;padding-left:10px;padding-right:10px}.vault-title{font-size:11px;letter-spacing:.08em}.vault-nav nav{gap:1px}.vault-nav button{padding:7px 8px}}
 @media(max-height:570px){.songs-panel{gap:7px;padding-top:calc(var(--safe-top) + 49px)}.cassette-row{min-height:48px}.song-title{font-size:20px}}
 .guitar-price{flex:0 0 auto}.guitar-price .eyebrow{font-size:8.5px;letter-spacing:.075em;white-space:nowrap}.guitar-price strong{font-size:16px;white-space:nowrap}
+
+/* Collapsed cards are individual gallery bays: the scene moves with each swipe. */
+.track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .stage::before{
+  inset:-8px -20px -24px;
+  background-color:var(--bg);
+  background-image:linear-gradient(to bottom,rgba(8,8,10,.4),transparent 13%,transparent 91%,var(--bg)),url("photos/showroom/gallery.webp");
+  background-size:100% 100%,100% 100%;
+  background-position:center bottom;
+  background-repeat:no-repeat;
+  opacity:calc(.90 - var(--ao)*.30);
+  pointer-events:none;
+}
+.track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .stage::after{
+  left:16%;right:39%;bottom:-12px;height:24px;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.8),transparent 72%);
+  filter:blur(5px);
+  pointer-events:none;
+}
+.track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .stage .photo.stock{
+  /* The source photos run body to headstock; the very light mask shades the neck after rotation. */
+  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 45%,rgba(0,0,0,.97) 70%,rgba(0,0,0,.86) 100%);
+  mask-image:linear-gradient(to right,#000 0%,#000 45%,rgba(0,0,0,.97) 70%,rgba(0,0,0,.86) 100%);
+  filter:brightness(1.025) drop-shadow(0 8px 9px #0008);
+}
 </style></head>
 <body>
   <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Guitar Vault views"><button data-view="songs" aria-pressed="true">Songs</button><button data-view="collection" aria-pressed="false">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
