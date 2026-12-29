@@ -146,7 +146,7 @@ function stat(label, value, { unit, chip, details } = {}) {
     const pickupLine = (line) => esc(line).replace(/^(Bridge|Mid &amp; Neck|Middle &amp; neck|Mid|Middle|Neck|Neck &amp; bridge|Bridge &amp; neck):/i, '<span style="color:var(--muted);font-size:0.82em">$1:</span>');
     v = String(value).split('\n').map((line, i) => {
       const detail = details?.[i];
-      return detail ? `<span style="display:block;margin-bottom:4px">${pickupLine(line)}<span style="display:block;color:var(--muted);font-size:0.82em">${esc(detail)}</span></span>` : pickupLine(line);
+      return detail ? `<span style="display:block;margin-bottom:4px">${pickupLine(line)} <span style="color:var(--muted);font-size:0.82em">· ${esc(detail)}</span></span>` : pickupLine(line);
     }).join(details?.length ? '' : '<br>');
   }
   if (unit && /^[\d.\s/]+$/.test(value)) v += `<span class="unit">${unit}</span>`;
