@@ -185,12 +185,12 @@ function card(g, i) {
           <div class="stats">
             <dl class="stats-column">
               ${stat('Pickups', g.pickups, { details: g.pickupDetails })}
-              ${stat('Action', g.action, { unit: 'mm' })}
             </dl>
             <dl class="stats-column">
               ${stat('Made in', g.country)}
               ${stat('Year', g.year)}
               ${stat('Finish', g.finish)}
+              ${stat('Action', g.action, { unit: 'mm' })}
             </dl>
           </div>
           ${g.notes ? `<p class="notes"><span class="eyebrow">Notes</span>${esc(g.notes)}</p>` : ''}
