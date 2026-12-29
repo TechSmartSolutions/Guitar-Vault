@@ -17,9 +17,9 @@
 .vault-title{font-size:14px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .vault-nav nav{display:flex;gap:4px}.vault-nav button{font-size:11px;color:var(--muted);border-radius:20px;padding:7px 11px}.vault-nav button[aria-pressed=true]{background:var(--bg-lift);color:var(--gold);border:1px solid var(--line)}
 .card{padding-top:calc(var(--safe-top) + 57px);overflow-y:auto;scrollbar-width:none}.card::-webkit-scrollbar{display:none}
-.stage{overflow:visible;min-height:30dvh;flex:1 0 30dvh;position:relative;container-type:size}.stage .photo.stock{width:min(108vw,65dvh,650px);width:min(120cqw,94cqh,650px);height:auto;inset:auto;position:absolute;left:50%;top:50%;max-width:none;transform:translate(-50%,-50%) translateX(calc(var(--o)*-14%)) rotate(-60deg) scale(calc(1 - var(--ao)*.08));transform-origin:center center;object-fit:contain;filter:drop-shadow(0 8px 9px #0008)}.stage .photo.collection{object-position:center center}
+.stage{overflow:visible;min-height:30dvh;flex:1 0 30dvh;position:relative;container-type:size}.stage .photo.stock{width:min(108vw,65dvh,650px);width:min(120cqw,94cqh,650px);height:auto;inset:auto;position:absolute;left:50%;top:50%;max-width:none;transform:translate(-50%,-50%) translateX(calc(var(--o)*-14%)) rotate(-72deg) scale(calc(1 - var(--ao)*.08));transform-origin:center center;object-fit:contain;filter:drop-shadow(0 8px 9px #0008)}.stage .photo.collection{object-position:center center}
 .source{font-size:11px;color:var(--muted);display:inline-block;margin-top:8px}.arrow{position:fixed;z-index:4;top:47%;font-size:40px;color:var(--muted);padding:0 12px;line-height:1;opacity:.65}.arrow.prev{left:0}.arrow.next{right:0}@media (max-width:580px){.arrow{font-size:32px;padding:0 6px;opacity:.45}.vault-nav{padding-left:15px;padding-right:15px}}
-@media (prefers-reduced-motion:reduce){.stage .photo.stock{transform:translate(-50%,-50%) rotate(-60deg)}} 
+@media (prefers-reduced-motion:reduce){.stage .photo.stock{transform:translate(-50%,-50%) rotate(-72deg)}} 
 .head .name{white-space:normal;overflow-wrap:break-word}.specs-inner .desc{display:block;overflow:visible;padding:0 0 14px;-webkit-line-clamp:unset}
 
 /* Compact, full-width carousel navigation and an integrated guitar/title composition. */
@@ -68,11 +68,17 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
   inset:-84px -100vw -24px;
   background:linear-gradient(to bottom,rgba(8,8,10,0) 0,rgba(8,8,10,.38) 54px,var(--bg) calc(100% - 24px),var(--bg) 100%);
 }
-/* Fill the newly available poster height from just beneath the navigation to the title fade. */
+/* Upright poster: fit the guitar's visible silhouette, not its transparent image rectangle. */
 .track:not(.specs-open) .stage .photo.stock{
   width:min(185vw,100dvh);
-  width:calc((100cqh + 18px) / var(--poster-projection, 1.02));
+  width:min(calc((100cqh + 18px) / var(--poster-height, 1.04)),calc((100cqw + 28px) / var(--poster-width, .55)));
   top:calc(50% + 12px);
+  transform:translate(-50%,-50%) translateX(calc(var(--o)*-14%)) translate(var(--poster-shift-x,0%),var(--poster-shift-y,0%)) rotate(-72deg) scale(calc(1 - var(--ao)*.08));
+}
+@media(prefers-reduced-motion:reduce){
+  .track:not(.specs-open) .stage .photo.stock{
+    transform:translate(-50%,-50%) translate(var(--poster-shift-x,0%),var(--poster-shift-y,0%)) rotate(-72deg);
+  }
 }
 .head{align-items:center;gap:8px}
 .head > div:first-child{flex:1}
@@ -221,6 +227,52 @@ function renderPager() {
     .join('');
 }
 
+// Measure the cutout at the same angle used in the collapsed poster. Transparent
+// corners should not consume the space above the headstock or below the body.
+const posterBounds = new Map();
+function measurePoster(img) {
+  const key = img.currentSrc || img.src;
+  let bounds = posterBounds.get(key);
+  if (!bounds) {
+    const ratio = img.naturalHeight / img.naturalWidth;
+    const angle = 72 * Math.PI / 180, c = Math.cos(angle), s = Math.sin(angle);
+    bounds = { width: c + s * ratio, height: s + c * ratio, shiftX: 0, shiftY: 0 };
+    try {
+      const canvas = document.createElement('canvas');
+      const factor = Math.min(1, 480 / Math.max(img.naturalWidth, img.naturalHeight));
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * factor));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * factor));
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const w = canvas.width, h = canvas.height;
+      const rgba = ctx.getImageData(0, 0, w, h).data;
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (rgba[(y*w+x)*4+3] < 48) continue;
+          const px = (x + .5) / w - .5, py = ((y + .5) / h - .5) * ratio;
+          const rx = c * px + s * py, ry = -s * px + c * py;
+          minX = Math.min(minX, rx); maxX = Math.max(maxX, rx);
+          minY = Math.min(minY, ry); maxY = Math.max(maxY, ry);
+        }
+      }
+      if (maxX > minX && maxY > minY) {
+        bounds = {
+          width: maxX - minX + .008,
+          height: maxY - minY + .008,
+          shiftX: -(minX + maxX) * 50,
+          shiftY: -(minY + maxY) * 50 / ratio
+        };
+      }
+    } catch { /* Non-readable images still fit using the full rotated rectangle. */ }
+    posterBounds.set(key, bounds);
+  }
+  img.style.setProperty('--poster-width', bounds.width.toFixed(5));
+  img.style.setProperty('--poster-height', bounds.height.toFixed(5));
+  img.style.setProperty('--poster-shift-x', bounds.shiftX.toFixed(3) + '%');
+  img.style.setProperty('--poster-shift-y', bounds.shiftY.toFixed(3) + '%');
+}
+
 function render() {
   if (!guitars.length) {
     track.innerHTML = '<div class="state"><p>No guitars in this view yet.</p></div>'; pager.innerHTML = '';
@@ -234,12 +286,7 @@ function render() {
   track.classList.toggle('specs-open', specsOpen);
   track.querySelectorAll('img.photo').forEach((img) => {
     const show = () => {
-      if (img.classList.contains('stock') && img.naturalWidth > 0) {
-        // Project the source image's aspect ratio through the 60-degree poster rotation.
-        // This lets every headstock start at a consistent height, regardless of body shape.
-        const projection = Math.sin(Math.PI / 3) + Math.cos(Math.PI / 3) * img.naturalHeight / img.naturalWidth;
-        img.style.setProperty('--poster-projection', projection.toFixed(5));
-      }
+      if (img.classList.contains('stock') && img.naturalWidth > 0) measurePoster(img);
       img.classList.remove('loading');
     };
     if (img.complete) return show();
