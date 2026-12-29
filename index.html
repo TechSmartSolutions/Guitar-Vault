@@ -135,6 +135,10 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 .guitar-price{flex:0 0 auto}.guitar-price .eyebrow{font-size:8.5px;letter-spacing:.075em;white-space:nowrap}.guitar-price strong{font-size:16px;white-space:nowrap}
 
 /* Collapsed cards are individual gallery bays: the scene moves with each swipe. */
+.track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .stage{
+  --showroom-slide:calc(var(--o) * -.14 * min(calc((100cqh + 18px) / var(--poster-height,1.04)),calc((100cqw + 28px) / var(--poster-width,.55))));
+  --showroom-scale:calc(1 - var(--ao)*.08);
+}
 .track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .stage::before{
   inset:-8px -20px -24px;
   background-color:var(--bg);
@@ -143,10 +147,13 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
   background-position:center bottom;
   background-repeat:no-repeat;
   opacity:calc(.90 - var(--ao)*.30);
+  transform:translateX(var(--showroom-slide)) scale(var(--showroom-scale));
+  transform-origin:center center;
   pointer-events:none;
 }
 .track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .stage::after{
   left:16%;right:39%;bottom:-12px;height:24px;
+  transform:translateX(var(--showroom-slide)) translateY(calc(var(--ao)*-4cqh)) scale(var(--showroom-scale));
   background:radial-gradient(ellipse at center,rgba(0,0,0,.8),transparent 72%);
   filter:blur(5px);
   pointer-events:none;
@@ -156,6 +163,10 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
   -webkit-mask-image:linear-gradient(to right,#000 0%,#000 45%,rgba(0,0,0,.97) 70%,rgba(0,0,0,.86) 100%);
   mask-image:linear-gradient(to right,#000 0%,#000 45%,rgba(0,0,0,.97) 70%,rgba(0,0,0,.86) 100%);
   filter:brightness(1.025) drop-shadow(0 8px 9px #0008);
+}
+@media(prefers-reduced-motion:reduce){
+  .track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .stage::before,
+  .track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .stage::after{transform:none}
 }
 </style></head>
 <body>
@@ -997,6 +1008,9 @@ function measurePoster(img) {
   }
   img.style.setProperty('--poster-width', bounds.width.toFixed(5));
   img.style.setProperty('--poster-height', bounds.height.toFixed(5));
+  const stage = img.closest('.stage');
+  stage?.style.setProperty('--poster-width', bounds.width.toFixed(5));
+  stage?.style.setProperty('--poster-height', bounds.height.toFixed(5));
   img.style.setProperty('--poster-shift-x', bounds.shiftX.toFixed(3) + '%');
   img.style.setProperty('--poster-shift-y', bounds.shiftY.toFixed(3) + '%');
 }
