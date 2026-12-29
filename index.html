@@ -117,10 +117,7 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 .cassette-case{position:relative;flex:1 1 auto;min-height:180px;display:flex;flex-direction:column;overflow:hidden;padding:7px;border:1px solid #b1afa5;border-radius:7px;background:linear-gradient(135deg,#a9a9a040,#31312b60 30%,#6d706d70 70%,#dedad260);box-shadow:inset 0 0 0 3px #d0d2ca35,inset 0 2px 5px #fff3,0 5px 16px #0008}
 .cassette-case::after{content:"";pointer-events:none;position:absolute;inset:2px;z-index:3;border-radius:5px;background:linear-gradient(110deg,#fff2 0%,#fff0 17%,#fff0 65%,#fff1 81%,#fff0 85%);box-shadow:inset 0 0 0 1px #fff3}
 .cassette-paper{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#a99c87 #f0e5ca;background:#efe6ce;color:#292a28;border:1px solid #877e6d;border-radius:2px;box-shadow:inset 1px 1px 6px #54492a22}
-.cassette-header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 7px;background:linear-gradient(#f6edd8,#e7dac0);border-bottom:3px solid #ad4237}
-.cassette-header>div{flex:1;min-width:0}
-.play-toggle{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ad4237;color:#fff6e6}
-.play-toggle svg{width:20px;height:20px;fill:currentColor}
+.cassette-header{position:sticky;top:0;z-index:2;padding:10px 12px 7px;background:linear-gradient(#f6edd8,#e7dac0);border-bottom:3px solid #ad4237}
 .cassette-header h1{font-family:'Caveat','Chalkboard SE','Segoe Print',cursive;font-size:25px;font-weight:600;line-height:1.1;color:#383a32}
 .cassette-header p{display:flex;justify-content:space-between;gap:8px;font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#716652;margin-top:3px}
 .song-list{list-style:none;background:repeating-linear-gradient(0deg,#a99c7d12 0 1px,transparent 1px 4px)}
@@ -512,7 +509,7 @@ function renderSongs() {
       </div>
       <div class="cassette-case">
         <div class="cassette-paper">
-          <header class="cassette-header"><div><h1>Songs to Learn</h1><p><span>Guitar Vault • Mixtape</span><span>${allSongs.length} tracks</span></p></div><button class="play-toggle" id="play-toggle" aria-label="Play">${PLAY_ICON}</button></header>
+          <header class="cassette-header"><h1>Songs to Learn</h1><p><span>Guitar Vault • Mixtape</span><span>${allSongs.length} tracks</span></p></header>
           <ol class="song-list">
             ${allSongs.map((s,i)=>`<li><button class="cassette-row" data-song-index="${i}" aria-current="false"><span class="cassette-marker">${String(i+1).padStart(2,'0')}</span><span><span class="song-title">${esc(s.title)}</span>${s.artist ? `<span class="song-artist">${esc(s.artist)}</span>` : ''}</span></button></li>`).join('')}
           </ol>
@@ -520,7 +517,6 @@ function renderSongs() {
       </div>
     </section>`;
     selectSong(selectedSong);
-    document.getElementById('play-toggle').addEventListener('click',togglePlay);
     track.querySelectorAll('[data-song-index]').forEach(b=>b.addEventListener('click',()=>{ const i = Number(b.dataset.songIndex); i === selectedSong ? togglePlay() : selectSong(i, true); }));
   }
   track.scrollTop = 0;
@@ -528,19 +524,14 @@ function renderSongs() {
   pager.innerHTML = '';
 }
 
-// Title bar play/pause button, driven by the YouTube IFrame API.
-const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+// Play/pause on the track numbers, driven by the YouTube IFrame API.
 const PAUSE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
 let player = null;     // set once the current video's player is ready
 let playing = false;
-let wantPlay = false;  // the button was tapped before the player was ready
+let wantPlay = false;  // a number was tapped before the player was ready
 
 function paintToggle() {
-  const b = document.getElementById('play-toggle');
-  if (!b) return;
   document.querySelectorAll('.cassette-marker').forEach((m, i) => { m.innerHTML = playing && i === selectedSong ? PAUSE_ICON : String(i + 1).padStart(2, '0'); });
-  b.innerHTML = playing ? PAUSE_ICON : PLAY_ICON;
-  b.setAttribute('aria-label', playing ? 'Pause' : 'Play');
 }
 
 function attachPlayer() {
