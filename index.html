@@ -43,7 +43,7 @@
 .stage{transition:none}
 .stage .photo.stock{transition:none}
 .specs-open .stage{flex:0 0 clamp(130px,25dvh,220px);min-height:clamp(130px,25dvh,220px);margin-bottom:0}
-.specs-open .stage .photo.stock{width:min(210vw,78dvh,900px);width:min(210cqw,310cqh,900px);left:-28px;top:50%;transform:translate(0%,-50%) translateX(calc(var(--o)*-14%)) rotate(0deg) scale(calc(1 - var(--ao)*.08))}
+.specs-open .stage .photo.stock{width:min(262.5vw,97.5dvh,1125px);width:min(262.5cqw,387.5cqh,1125px);left:-28px;top:62.5%;transform:translate(0%,-50%) translateX(calc(var(--o)*-14%)) rotate(0deg) scale(calc(1 - var(--ao)*.08))}
 .specs-open .stage::after{opacity:0}
 body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dvh,110px));transform:translateY(-50%)}
 .arrow{transition:none}
@@ -51,7 +51,7 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 .pager{background:var(--bg)}
 @media(max-width:719px){
   .card[data-id="gsa60"] .stage .photo.stock,.card[data-id="s521"] .stage .photo.stock,.card[data-id="az24s1f"] .stage .photo.stock{top:calc(50% + 21px)}
-  .specs-open .card .stage .photo.stock{top:50%;width:min(210vw,78dvh,900px);width:min(210cqw,310cqh,900px)}
+  .specs-open .card .stage .photo.stock{top:62.5%;width:min(262.5vw,97.5dvh,1125px);width:min(262.5cqw,387.5cqh,1125px)}
 }
 @media(prefers-reduced-motion:reduce){
   .stage,.arrow,.specs,.specs-transition .stage .photo.stock{transition:none}
@@ -59,8 +59,8 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 }
 
 /* Poster-style title fade: the guitar stays behind both text lines. */
-.track:not(.specs-open) .head{position:relative;isolation:isolate}
-.track:not(.specs-open) .head::before{
+.track .head{position:relative;isolation:isolate}
+.track .head::before{
   content:"";
   position:absolute;
   z-index:-1;
@@ -68,6 +68,12 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
   inset:-84px -100vw -24px;
   background:linear-gradient(to bottom,rgba(8,8,10,0) 0,rgba(8,8,10,.38) 54px,var(--bg) calc(100% - 24px),var(--bg) 100%);
 }
+/* The expanded body is 25% larger and blends behind the heading, not the specs text. */
+.track.specs-open .head::before{
+  inset:-84px -100vw 0;
+  background:linear-gradient(to bottom,rgba(8,8,10,0) 0,rgba(8,8,10,.38) 54px,var(--bg) 100%);
+}
+.track.specs-open .specs{position:relative;background:var(--bg)}
 /* Upright poster: fit the guitar's visible silhouette, not its transparent image rectangle. */
 .track:not(.specs-open) .stage .photo.stock{
   width:min(185vw,100dvh);
