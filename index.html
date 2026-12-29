@@ -120,7 +120,7 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 @media(max-width:380px){.vault-nav{gap:5px;padding-left:10px;padding-right:10px}.vault-title{font-size:11px;letter-spacing:.08em}.vault-nav nav{gap:1px}.vault-nav button{padding:7px 8px}}
 </style></head>
 <body>
-  <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Guitar Vault views"><button data-view="songs" aria-pressed="false">Songs</button><button data-view="collection" aria-pressed="true">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
+  <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Guitar Vault views"><button data-view="songs" aria-pressed="true">Songs</button><button data-view="collection" aria-pressed="false">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
   <main class="track" id="track" aria-live="polite">
     <div class="state" id="state">
       <div class="spinner" aria-hidden="true"></div>
@@ -258,7 +258,7 @@ const allSongs = [
   }
 ];
 let guitars = [];
-let view = 'collection';
+let view = 'songs';
 let current = 0;
 
 const esc = (s) =>
