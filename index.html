@@ -113,7 +113,13 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 .songs-panel h1{font-size:26px;font-weight:300;letter-spacing:-.02em;margin-bottom:20px}
 .songs-panel .empty-songs{color:var(--muted);font-size:14px;line-height:1.5}
 .song-list{list-style:none;display:grid;gap:0}
-.song-list li{padding:15px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.song-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.song-info{min-width:0;flex:1}
+.song-links{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.spotify-play{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 10px;border-radius:24px;background:#1ed760;color:#08080a;text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap}
+.spotify-play svg{width:13px;height:13px;fill:currentColor}
+.spotify-play:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.spotify-original{font-size:11px;color:#1ed760;text-underline-offset:3px;padding:3px 10px}
 .song-title{display:block;font-size:16px;font-weight:500}
 .song-artist{display:block;font-size:13px;color:var(--muted);margin-top:4px}
 [hidden]{display:none!important}
@@ -142,95 +148,119 @@ const allGuitars = [{"id":"az24s1f","brand":"Ibanez","model":"AZ24S1F","finish":
 const allSongs = [
   {
     "title": "For Whom the Bell Tolls",
-    "artist": "Metallica"
+    "artist": "Metallica",
+    "spotify": "https://open.spotify.com/track/2dXsILW8gzkosqleHAvl0v"
   },
   {
     "title": "Don't Dream It's Over",
-    "artist": "Crowded House"
+    "artist": "Crowded House",
+    "spotify": "https://open.spotify.com/track/7G7tgVYORlDuVprcYHuFJh"
   },
   {
     "title": "Photograph",
-    "artist": "Def Leppard"
+    "artist": "Def Leppard",
+    "spotify": "https://open.spotify.com/track/31xggSg8hkeLhYYvvJPOjw"
   },
   {
     "title": "Round and Round",
-    "artist": "Ratt"
+    "artist": "Ratt",
+    "spotify": "https://open.spotify.com/track/2mmH3raCNNcX1YXq7bbELe"
   },
   {
     "title": "Dust in the Wind",
-    "artist": "Kansas"
+    "artist": "Kansas",
+    "spotify": "https://open.spotify.com/track/3iH62spKWOC3gig60Z6JxM"
   },
   {
     "title": "Every Breath You Take",
-    "artist": "The Police"
+    "artist": "The Police",
+    "spotify": "https://open.spotify.com/track/1JSTJqkT5qHq8MDJnJbRE1"
   },
   {
     "title": "(Don't Fear) The Reaper",
-    "artist": "Blue Öyster Cult"
+    "artist": "Blue Öyster Cult",
+    "spotify": "https://open.spotify.com/track/3rmFLoZQCjjDjILHaEQniB"
   },
   {
     "title": "The Man Who Sold the World",
-    "artist": "David Bowie / Nirvana"
+    "artist": "David Bowie / Nirvana",
+    "spotify": "https://open.spotify.com/track/15VRO9CQwMpbqUYA7e6Hwg",
+    "spotifyOriginal": "https://open.spotify.com/track/0jx7r5OF2yEXUyRArwlKzS"
   },
   {
     "title": "Who's Crying Now",
-    "artist": "Journey"
+    "artist": "Journey",
+    "spotify": "https://open.spotify.com/track/5bnaNCWblyvfhFSlVljoLL"
   },
   {
     "title": "Harvest Moon",
-    "artist": "Neil Young"
+    "artist": "Neil Young",
+    "spotify": "https://open.spotify.com/track/2nekCvC9XRXQckWNnkIp2l"
   },
   {
     "title": "Barracuda",
-    "artist": "Heart"
+    "artist": "Heart",
+    "spotify": "https://open.spotify.com/track/0nOkChhA8vJUIboPxCpayn"
   },
   {
     "title": "The Trooper",
-    "artist": "Iron Maiden"
+    "artist": "Iron Maiden",
+    "spotify": "https://open.spotify.com/track/4OROzZUy6gOWN4UGQVaZMF"
   },
   {
     "title": "Wicked Game",
-    "artist": "Chris Isaak"
+    "artist": "Chris Isaak",
+    "spotify": "https://open.spotify.com/track/390AWnOn2rfe9FzQjYmxIH"
   },
   {
     "title": "Heart-Shaped Box",
-    "artist": "Nirvana"
+    "artist": "Nirvana",
+    "spotify": "https://open.spotify.com/track/11LmqTE2naFULdEP94AUBa"
   },
   {
     "title": "Heaven",
-    "artist": "Bryan Adams"
+    "artist": "Bryan Adams",
+    "spotify": "https://open.spotify.com/track/6fZuHKY8SV7f2hGO4QoIwh"
   },
   {
     "title": "No More Tears",
-    "artist": "Ozzy Osbourne"
+    "artist": "Ozzy Osbourne",
+    "spotify": "https://open.spotify.com/track/7w6PJe5KBPyvuRYxFkPssC"
   },
   {
     "title": "Heartbreaker",
-    "artist": "Led Zeppelin"
+    "artist": "Led Zeppelin",
+    "spotify": "https://open.spotify.com/track/3I7a9joX0lJnK9XzE38GnD"
   },
   {
     "title": "Easy Lover",
-    "artist": "Philip Bailey & Phil Collins"
+    "artist": "Philip Bailey & Phil Collins",
+    "spotify": "https://open.spotify.com/track/5LYJ631w9ps5h9tdvac7yP"
   },
   {
     "title": "More Than a Feeling",
-    "artist": "Boston"
+    "artist": "Boston",
+    "spotify": "https://open.spotify.com/track/1QEEqeFIZktqIpPI4jSVSF"
   },
   {
     "title": "Rock You Like a Hurricane",
-    "artist": "Scorpions"
+    "artist": "Scorpions",
+    "spotify": "https://open.spotify.com/track/0rRohrJjaHpVqEphvY2dsS"
   },
   {
     "title": "Run to You",
-    "artist": "Bryan Adams"
+    "artist": "Bryan Adams",
+    "spotify": "https://open.spotify.com/track/4WWNS2a9zbb35jeMHcl7XF"
   },
   {
     "title": "Nothing Else Matters",
-    "artist": "Metallica"
+    "artist": "Metallica",
+    "spotify": "https://open.spotify.com/track/2CtemffYhT0DJWcT1XW047"
   },
   {
     "title": "Hold the Line",
-    "artist": "Toto"
+    "artist": "Toto",
+    "spotify": "https://open.spotify.com/track/4aVuWgvD0X63hcOCnZtNFA"
   }
 ];
 let guitars = [];
@@ -433,7 +463,7 @@ function measurePoster(img) {
 function renderSongs() {
   track.classList.remove('specs-open');
   track.innerHTML = `<section class="songs-panel"><h1>Songs to Learn</h1>${allSongs.length ?
-    '<ul class="song-list">' + allSongs.map(s => `<li><span class="song-title">${esc(s.title)}</span>${s.artist ? `<span class="song-artist">${esc(s.artist)}</span>` : ''}</li>`).join('') + '</ul>' :
+    '<ul class="song-list">' + allSongs.map(s => `<li><div class="song-info"><span class="song-title">${esc(s.title)}</span>${s.artist ? `<span class="song-artist">${esc(s.artist)}</span>` : ''}</div>${s.spotify ? `<div class="song-links"><a class="spotify-play" href="${esc(s.spotify)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(s.title)}${s.spotifyOriginal ? ' by Nirvana' : ''} in Spotify"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14 8z"/></svg>Spotify</a>${s.spotifyOriginal ? `<a class="spotify-original" href="${esc(s.spotifyOriginal)}" target="_blank" rel="noopener noreferrer">Bowie version</a>` : ''}</div>` : ''}</li>`).join('') + '</ul>' :
     '<p class="empty-songs">No songs added yet.</p>'}</section>`;
   track.scrollTop = 0;
   track.scrollLeft = 0;
