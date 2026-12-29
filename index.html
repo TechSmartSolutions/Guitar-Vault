@@ -184,8 +184,41 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 
 /* Let the carousel's floor light continue behind the pager, not hit a black shelf. */
 .track:not(.specs-open):not(.songs-view) ~ .pager{background:transparent}
-.track:not(.specs-open):not(.songs-view) ~ .pager .dot::after{background:rgba(190,190,194,.42);box-shadow:0 1px 4px #0009}
-.track:not(.specs-open):not(.songs-view) ~ .pager .dot[aria-current="true"]::after{background:var(--text);box-shadow:0 1px 4px #0009}
+.track:not(.specs-open):not(.songs-view) ~ .pager .dot::after{
+  height:4px;
+  border:1px solid rgba(255,240,213,.08);
+  background:linear-gradient(to bottom,rgba(237,225,206,.22),rgba(237,225,206,.08));
+  box-shadow:inset 0 1px 0 rgba(255,240,213,.09),0 1px 3px #0005;
+  -webkit-backdrop-filter:blur(2px);
+  backdrop-filter:blur(2px);
+}
+.track:not(.specs-open):not(.songs-view) ~ .pager .dot[aria-current="true"]::after{
+  height:4px;
+  border-color:rgba(255,240,213,.22);
+  background:linear-gradient(to bottom,rgba(255,239,212,.70),rgba(255,239,212,.38));
+  box-shadow:inset 0 1px 0 rgba(255,240,213,.25),0 1px 3px #0005;
+}
+
+/* The collapsed display is a fixed stage; headings overlay it without resizing it. */
+.track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"]{
+  position:relative;
+  padding-bottom:calc(var(--safe-bottom) + 44px);
+}
+.track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .stage{
+  margin-bottom:0;
+}
+.track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .details{
+  position:absolute;
+  left:var(--gutter);right:var(--gutter);
+  bottom:calc(var(--safe-bottom) + 18px);
+}
+@media(min-width:720px){
+  .track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"]{padding-bottom:calc(var(--safe-bottom) + 66px)}
+  .track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .details{left:calc(50% - 220px);right:calc(50% - 220px)}
+}
+@media(max-height:700px) and (max-width:719px){
+  .track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"]{padding-bottom:calc(var(--safe-bottom) + 40px)}
+}
 </style></head>
 <body>
   <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Guitar Vault views"><button data-view="songs" aria-pressed="true">Songs</button><button data-view="collection" aria-pressed="false">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
