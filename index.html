@@ -181,6 +181,11 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 .track:not(.specs-open):not(.songs-view) .card[data-kind="guitar"] .head .value strong{
   text-shadow:0 1px 3px #08080a,0 0 8px #08080a,0 0 15px #08080aaa;
 }
+
+/* Let the carousel's floor light continue behind the pager, not hit a black shelf. */
+.track:not(.specs-open):not(.songs-view) ~ .pager{background:transparent}
+.track:not(.specs-open):not(.songs-view) ~ .pager .dot::after{background:rgba(190,190,194,.42);box-shadow:0 1px 4px #0009}
+.track:not(.specs-open):not(.songs-view) ~ .pager .dot[aria-current="true"]::after{background:var(--text);box-shadow:0 1px 4px #0009}
 </style></head>
 <body>
   <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Guitar Vault views"><button data-view="songs" aria-pressed="true">Songs</button><button data-view="collection" aria-pressed="false">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
