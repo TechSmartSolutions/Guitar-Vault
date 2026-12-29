@@ -125,12 +125,11 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 .cassette-header p{display:flex;justify-content:space-between;gap:8px;font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#716652;margin-top:3px}
 .song-list{list-style:none;background:repeating-linear-gradient(0deg,#a99c7d12 0 1px,transparent 1px 4px)}
 .song-list li{border-bottom:1px solid #b9a98b;position:relative}
-.cassette-row{display:grid;grid-template-columns:30px 30px minmax(0,1fr);gap:7px;align-items:center;width:100%;min-height:57px;padding:6px 9px;text-align:left;color:#303a4a}
+.cassette-row{display:grid;grid-template-columns:36px minmax(0,1fr);gap:7px;align-items:center;width:100%;min-height:57px;padding:6px 9px;text-align:left;color:#303a4a}
 .cassette-row[aria-current="true"]{background:#cb9c3b28;box-shadow:inset 3px 0 #ad4237}
 .cassette-row[aria-current="true"] .cassette-marker{background:#ad4237;color:#fff6e6}
-.cassette-marker{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid #ad4237;color:#ad4237}
+.cassette-marker{width:36px;height:36px;font:600 16px 'Caveat','Chalkboard SE','Segoe Print',cursive;border-radius:50%;display:grid;place-items:center;border:1px solid #ad4237;color:#ad4237}
 .cassette-marker svg{width:14px;height:14px;fill:currentColor}
-.song-number{font:500 14px 'Caveat','Chalkboard SE','Segoe Print',cursive;color:#786c56;border-right:1px solid #b9a98b;align-self:stretch;display:grid;place-items:center}
 .song-title{display:block;font-family:'Caveat','Chalkboard SE','Segoe Print',cursive;font-size:23px;font-weight:600;line-height:1.02;overflow-wrap:anywhere}
 .song-artist{display:block;color:#625c51;font-size:11px;font-weight:500;margin-top:4px}
 [hidden]{display:none!important}
@@ -515,7 +514,7 @@ function renderSongs() {
         <div class="cassette-paper">
           <header class="cassette-header"><div><h1>Songs to Learn</h1><p><span>Guitar Vault • Mixtape</span><span>${allSongs.length} tracks</span></p></div><button class="play-toggle" id="play-toggle" aria-label="Play">${PLAY_ICON}</button></header>
           <ol class="song-list">
-            ${allSongs.map((s,i)=>`<li><button class="cassette-row" data-song-index="${i}" aria-current="false"><span class="song-number">${String(i+1).padStart(2,'0')}</span><span class="cassette-marker" aria-hidden="true">${PLAY_ICON}</span><span><span class="song-title">${esc(s.title)}</span>${s.artist ? `<span class="song-artist">${esc(s.artist)}</span>` : ''}</span></button></li>`).join('')}
+            ${allSongs.map((s,i)=>`<li><button class="cassette-row" data-song-index="${i}" aria-current="false"><span class="cassette-marker">${String(i+1).padStart(2,'0')}</span><span><span class="song-title">${esc(s.title)}</span>${s.artist ? `<span class="song-artist">${esc(s.artist)}</span>` : ''}</span></button></li>`).join('')}
           </ol>
         </div>
       </div>
@@ -539,7 +538,7 @@ let wantPlay = false;  // the button was tapped before the player was ready
 function paintToggle() {
   const b = document.getElementById('play-toggle');
   if (!b) return;
-  document.querySelectorAll('.cassette-marker').forEach((m, i) => { m.innerHTML = playing && i === selectedSong ? PAUSE_ICON : PLAY_ICON; });
+  document.querySelectorAll('.cassette-marker').forEach((m, i) => { m.innerHTML = playing && i === selectedSong ? PAUSE_ICON : String(i + 1).padStart(2, '0'); });
   b.innerHTML = playing ? PAUSE_ICON : PLAY_ICON;
   b.setAttribute('aria-label', playing ? 'Pause' : 'Play');
 }
