@@ -132,6 +132,7 @@ body:has(.specs-open) .arrow{top:calc(var(--safe-top) + 49px + clamp(65px,12.5dv
 [hidden]{display:none!important}
 @media(max-width:380px){.vault-nav{gap:5px;padding-left:10px;padding-right:10px}.vault-title{font-size:11px;letter-spacing:.08em}.vault-nav nav{gap:1px}.vault-nav button{padding:7px 8px}}
 @media(max-height:570px){.songs-panel{gap:7px;padding-top:calc(var(--safe-top) + 49px)}.cassette-row{min-height:48px}.song-title{font-size:20px}}
+.guitar-price{flex:0 0 auto}.guitar-price .eyebrow{font-size:8.5px;letter-spacing:.075em;white-space:nowrap}.guitar-price strong{font-size:16px;white-space:nowrap}
 </style></head>
 <body>
   <header class="vault-nav"><div class="vault-title">Guitar Vault</div><nav aria-label="Guitar Vault views"><button data-view="songs" aria-pressed="true">Songs</button><button data-view="collection" aria-pressed="false">Collection</button><button data-view="wishlist" aria-pressed="false">Wishlist</button></nav></header>
@@ -180,7 +181,9 @@ const allGuitars = [
     ],
     "neck": "Roasted maple · Jatoba fretboard · 305 mm radius · 24 jumbo stainless steel frets · Locking tuners",
     "bridge": "Ibanez T106 tremolo",
-    "saleStatus": "For trade or sell"
+    "saleStatus": "For trade or sell",
+    "resaleValue": 650,
+    "resaleChecked": "2026-12-29"
   },
   {
     "id": "genesis",
@@ -211,7 +214,9 @@ const allGuitars = [
     ],
     "neck": "5-piece maple/walnut Super Wizard · Maple fretboard · 430 mm radius · 24 jumbo frets",
     "bridge": "Ibanez Edge tremolo",
-    "saleStatus": "For trade or sell"
+    "saleStatus": "For trade or sell",
+    "resaleValue": 1300,
+    "resaleChecked": "2026-12-29"
   },
   {
     "id": "dk3",
@@ -235,7 +240,9 @@ const allGuitars = [
     "favorite": false,
     "saleStatus": "For trade or sell",
     "role": "HSS Superstrat",
-    "bridge": "Gotoh GE1996T double-locking tremolo"
+    "bridge": "Gotoh GE1996T double-locking tremolo",
+    "resaleValue": 650,
+    "resaleChecked": "2026-12-29"
   },
   {
     "id": "rgat62",
@@ -258,7 +265,9 @@ const allGuitars = [
     "nextSteps": "Level under tension",
     "favorite": false,
     "saleStatus": "For trade or sell",
-    "role": "Neck-Through Hardtail"
+    "role": "Neck-Through Hardtail",
+    "resaleValue": 700,
+    "resaleChecked": "2026-12-29"
   },
   {
     "id": "s521",
@@ -454,7 +463,11 @@ const allGuitars = [
     "favorite": false,
     "role": "Prestige Hardtail",
     "neck": "5-piece maple/walnut Super Wizard HP · KTS titanium reinforcement · Bound rosewood fretboard · 430 mm radius · Offset white dot inlays · 24 jumbo frets with Prestige edge treatment · Gotoh locking tuners",
-    "bridge": "Gibraltar Standard III fixed"
+    "bridge": "Gibraltar Standard III fixed",
+    "retailPrice": 3349.99,
+    "retailSource": "Long & McQuade",
+    "retailUrl": "https://www.long-mcquade.com/474750/Guitars/Electric-Guitars/Ibanez/S-Prestige-Electric-Guitar-with-Case-Transparent-Gray-Burst.htm",
+    "retailChecked": "2026-12-29"
   },
   {
     "id": "c1-fr-s-pale-moon",
@@ -482,7 +495,11 @@ const allGuitars = [
     "favorite": false,
     "role": "Pale Moon Sustainiac",
     "neck": "7-piece maple/walnut/padauk Ultra Thin C · Neck-through · Richlite fretboard · 305–406 mm compound radius · Offset metal ring inlays · 24 X-jumbo stainless steel frets · TonePros M-Series locking tuners",
-    "bridge": "Floyd Rose 1500 Series"
+    "bridge": "Floyd Rose 1500 Series",
+    "retailPrice": 2499.99,
+    "retailSource": "LA Music",
+    "retailUrl": "https://www.lamusic.com/collections/new-for-2025/products/schecter-c-1-fr-s-pale-moon-natural-satin-with-black-burst-and-sustainiac-693-shc",
+    "retailChecked": "2026-12-29"
   },
   {
     "id": "ash300-tbc",
@@ -509,7 +526,11 @@ const allGuitars = [
     "favorite": false,
     "role": "Hollowbody Jazz & Blues",
     "neck": "3-piece nyatoh/maple set neck · Bound Macassar ebony fretboard · 305 mm radius · 22 medium frets with Artstar edge treatment",
-    "bridge": "Gibraltar Artist · VT14 tailpiece with wood cover"
+    "bridge": "Gibraltar Artist · VT14 tailpiece with wood cover",
+    "retailPrice": 2649.99,
+    "retailSource": "Long & McQuade",
+    "retailUrl": "https://www.long-mcquade.com/474625/Guitars/Electric-Guitars/Ibanez/ASH-Artstar-Hollowbody-Electric-Guitar-with-Hardshell-Case-Tobacco-Brown.htm",
+    "retailChecked": "2026-12-29"
   },
   {
     "id": "alt50fa-tvt",
@@ -536,7 +557,11 @@ const allGuitars = [
     "favorite": false,
     "role": "Electric-Style Acoustic",
     "neck": "Comfort Grip maple · Bound purpleheart fretboard · 400 mm radius · Sharktooth inlays · 22 large frets",
-    "bridge": "Purpleheart · Advantage bridge pins"
+    "bridge": "Purpleheart · Advantage bridge pins",
+    "retailPrice": 559.99,
+    "retailSource": "Long & McQuade",
+    "retailUrl": "https://www.long-mcquade.com/474115/Guitars/Acoustic-Guitars/Ibanez/ALT50FA-Altstar-Acoustic-Electric-Guitar-Transparent-Violet-Sunburst.htm",
+    "retailChecked": "2026-12-29"
   },
   {
     "id": "2fa2-c1c",
@@ -761,8 +786,8 @@ let current = 0;
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-const money = (n) =>
-  n == null ? null : n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const money = (n, cents=false) =>
+  n == null ? null : n.toLocaleString('en-CA', { style: 'currency', currency: 'CAD', currencyDisplay: 'narrowSymbol', minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
 
 const store = {
   get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -830,7 +855,7 @@ function card(g, i) {
           <p class="eyebrow">${esc([g.brand, g.model].filter(Boolean).join(" ") || g.name || "")}</p>
           <h2 class="name">${esc(g.role || title)}</h2>
         </div>
-        ${g.resaleValue != null ? `<div class="value"><p class="eyebrow">Value</p><strong>${money(g.resaleValue)}</strong></div>` : ''}
+        ${g.retailPrice != null ? `<div class="value guitar-price"><p class="eyebrow">Retail CAD</p><strong>${money(g.retailPrice,true)}</strong></div>` : g.resaleValue != null ? `<div class="value guitar-price"><p class="eyebrow">Est. resale CAD</p><strong>${money(g.resaleValue)}</strong></div>` : ''}
         <button class="specs-toggle" aria-label="Toggle specifications and notes" aria-expanded="${specsOpen}">
           <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
@@ -852,6 +877,7 @@ function card(g, i) {
             </dl>
           </div>
           ${g.type === 'accessory' && g.url ? `<a class="source" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">View at ${esc(g.source)}</a>` : ''}
+          ${g.retailUrl ? `<a class="source" href="${esc(g.retailUrl)}" target="_blank" rel="noopener noreferrer">Retail price source: ${esc(g.retailSource)}</a>` : ''}
           ${g.notes ? `<p class="notes"><span class="eyebrow">Notes</span>${esc(g.notes)}</p>` : ''}
           ${g.nextSteps ? `<p class="notes"><span class="eyebrow">Next steps</span>${esc(g.nextSteps)}</p>` : ''}
         </div>
